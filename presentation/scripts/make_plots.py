@@ -626,10 +626,6 @@ ax.set_xticklabels([x[1] for x in p2_groups], fontsize=8.5, fontweight="bold")
 ax.set_ylim(0, 8.2)
 ax.set_ylabel("Post-Conv2 Selectivity\nΔh₂(T) / Δh₂(bg)", fontsize=9.8)
 ax.set_title("(a) Post-Conv2 Spatial Selectivity (within-family)", fontsize=10.4, fontweight="bold", color=NAVY)
-ax.legend(handles=[
-    Patch(facecolor="#475569", edgecolor="#222", label="S6N3 (134)"),
-    Patch(facecolor="white", edgecolor="#222", hatch="//", label="S8N6 (108)"),
-], frameon=False, loc="upper left", bbox_to_anchor=(0.0, 0.90), fontsize=7.8)
 ax.grid(axis="y", ls="--", alpha=0.35)
 
 # Panel (b): Post-Conv2 Background Drift on S6N3 & S8N6 (lower is less non-target perturbation)
@@ -661,7 +657,11 @@ ax.set_ylabel("Post-Conv2 Background Drift\n(lower = less bg perturbation)", fon
 ax.set_title("(b) Post-Conv2 Background Drift (h_mod omitted)", fontsize=10.4, fontweight="bold", color=NAVY)
 ax.grid(axis="y", ls="--", alpha=0.35)
 
-fig.tight_layout(rect=(0, 0, 1, 0.90), w_pad=1.15)
+fig.legend(handles=[
+    Patch(facecolor="#475569", edgecolor="#222", label="S6N3 (134 scenes, solid)"),
+    Patch(facecolor="white", edgecolor="#222", hatch="//", label="S8N6 (108 scenes, hatched)"),
+], loc="upper center", bbox_to_anchor=(0.50, 0.916), ncol=2, frameon=False, fontsize=8.8, columnspacing=1.6)
+fig.tight_layout(rect=(0, 0, 1, 0.855), w_pad=1.15)
 fig.savefig(A / "p_probe2_within.png", dpi=300)
 plt.close(fig)
 
