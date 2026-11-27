@@ -9,7 +9,7 @@
 
 | # | 手册 §6 规定提交物 | 状态 | 仓库对应文件与真实状态说明 |
 |---|---|---|---|
-| 1 | **PPTX 与 PDF 格式的汇报幻灯片** | ⚠️ 待按 ABC 主线重建 | 仓库内 `presentation/AIAA4220_Project3_Presentation.{pptx,pdf}` 及 `presentation/讲稿与QA准备.md` 属于已封存的 **`v2.0-attn-v2-archive`**（旧 `Spatial-SS / MH-Rel` 三定律叙事），**尚未切换至 ABC 主线**。重建时请严格遵循 `docs/ATTENTION_STORY.md` 的 9 页核心结构与 `reports/b6_georel_summary.md` 数值。*时长口径注意*：手册 §4 概览框提及 15 分钟，而手册 §1 表格与官方评分细则（Presentation Grading Rubric）明确规定为 **10 分钟 = 8 分钟陈述 + 2 分钟 Q&A**，请以 **8+2 分钟** 为准并确保每位成员均发言 |
+| 1 | **PPTX 与 PDF 格式的汇报幻灯片** | ✅ 已按 ABC 主线重建（提交前填写真实姓名/学号） | 仓库内 `presentation/AIAA4220_Project3_Presentation.{pptx,pdf}` 及 `presentation/讲稿与QA准备.md` 已全面重建为 **ABC 注意力融合主线**（14 页舒展核心正片 + 10 页备份 `B1–B10`，严格对应 `docs/ATTENTION_STORY.md` 全部要素与 `reports/b6_georel_summary.md` 规范 `4090` 数值，嵌入 39.6 s 对比 GIF，自动化校验 `verify_deck.py` 通过 `No issues.`）。严格对齐官方评分细则 **10 分钟 = 8 分钟陈述（精确 `480 s`）+ 2 分钟 Q&A**（3 位讲者 A/B/C 均发言：A `2:30` / B `3:05` / C `2:25`）；提交前仅需将首页与 B10 中的 `[Member 1–3 · ID]` 替换为真实姓名/学号 |
 | 2 | **DOCX 与 PDF 格式的书面报告** | ⚠️ 待按 ABC 主线重建 | 本地未跟踪草稿 `reports/FINAL_REPORT_{EN,CN}.md` 与 `reports/AIAA4220_Project3_Report_{EN,CN}.{docx,pdf}`（由 `.gitignore` 排除出 Git）属于更早的 **FiLM 主线**版本，**尚未更新至 ABC 主线**。重建书面报告时请按 `docs/ATTENTION_STORY.md` 7 节映射与 `reports/b6_georel_summary.md` 重写，严守**正文 ≤ 6 页（含图表）+ Appendix A ≤ 1 页（团队贡献与 AI 披露）**限制 |
 | 3 | **代码仓库压缩包或可访问 URL** | ✅ | 完整仓库位于 `p3-babyai/`：冻结核心 `src/`、唯一主修改 `branches/b6_georel_unified/`、组件/替代对照与辅助支线 `branches/b{1,2_attn,2_film,3,4,5}_*/`，以及两个已封存历史主线分支/标签（`v1.0-film-archive` @ `30bcb35`、`v2.0-attn-v2-archive` @ `2e143d6`） |
 | 4 | **锁定的环境规格与完整 README 命令** | ✅ | `requirements-lock.txt`（36 包精确锁定）、`pyproject.toml`、`docs/environment.md`（双服务器 `4090` + 历史 `ai-precog-machine13` 溯源/耗时/commit）与 `README.md`（安装、数据生成、基线、**ABC 主修改 `run_attention_all.sh`**、汇总作图 `make_summary.py` 完整命令；注：旧 `run_film_main.sh` 保留为 FiLM 归档脚本） |
@@ -22,7 +22,7 @@
 
 ## 2. 书面报告与汇报幻灯片结构对齐（主修改：单帧 ABC 注意力融合）
 
-与课程报告模板（正文 ≤ 6 页）及 `docs/ATTENTION_STORY.md`（9 页核心 PPT，8 分钟陈述 + 2 分钟 Q&A）严格对齐：
+与课程报告模板（正文 ≤ 6 页）及 `docs/ATTENTION_STORY.md`（`presentation/` 已按 14 页舒展核心 PPT + 10 页备份 B1–B10 重建，精确 `480 s = 8 分钟陈述 + 2 分钟 Q&A`）严格对齐：
 
 1. **任务与工作假设**：`BabyAI-GoToLocalS6N3-v0` 部分可观测语言导航模仿学习；提出早期单帧空间-关系融合（`ABC`）改善未见 `S6N3` 闭环成功率的组织性工作假设（如实声明不虚构事先注册）。
 2. **基线复现与双基线协议**：复现冻结 `BCNet`（原 `patience=5` 为 `0.747 ± 0.093`）、展示 sanity checks（`always_forward = 0.060`、`uniform_random = 0.543`），披露关闭早停偏离以建立公平受控基线 **`BC30`（S6N3 `0.814 ± 0.045`，S7N4 `0.697 ± 0.056`，S8N6 `0.490 ± 0.019`）**。

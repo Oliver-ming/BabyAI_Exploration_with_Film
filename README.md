@@ -31,7 +31,7 @@ A controlled, mechanistic study of **cross-modal fusion** for grounded language 
 | **10-Case Trajectory Analysis** | [`docs/CASE_ANALYSIS.md`](docs/CASE_ANALYSIS.md) | Step-by-step analysis across all 10 diagnostic test seeds (`BC30 / FiLM / A / AB / ABC`) |
 | **Hardware, Software & AI Disclosure** | [`docs/environment.md`](docs/environment.md) · [`docs/AI_USAGE.md`](docs/AI_USAGE.md) | Dual-server provenance (`4090` + `ai-precog-machine13`), locked versions, honest AI-use log |
 | **All Research Branches Overview** | [`branches/README.md`](branches/README.md) | Frozen contract + `b6_georel_unified` (primary), `b2_film`, `b2_attn`, `b1`, `b3`, `b4`, `b5` |
-| **Archived v2 Presentation Deck** | [`presentation/`](presentation/) *(v2 archive — pending ABC rebuild)* | Archived `v2.0-attn-v2` slides/script (`Spatial-SS` / `MH-Rel`); **not** the final ABC presentation deck — rebuild using [`docs/ATTENTION_STORY.md`](docs/ATTENTION_STORY.md) |
+| **ABC Presentation Deck & Script** | [`presentation/`](presentation/) (`AIAA4220_Project3_Presentation.{pptx,pdf}` · `讲稿与QA准备.md`) | Rebuilt **ABC Attention Fusion** deck: 14 core slides (`480 s = 8 min 00 s`, 3 speakers) + 10 backup slides (`B1–B10`), embedded 39.6 s GIF, 18 Q&As, verified `No issues.` |
 
 ---
 
@@ -161,5 +161,5 @@ p3-babyai/
 │   ├── demo_abc_mainline.gif           # 39.6 s (149 frames) ABC mainline closed-loop rollout video
 │   └── demo_all.gif                    # 49 s frozen baseline-only archive video
 ├── runs/                               # Traceable config.json, history.json, vocab.json for every run
-└── presentation/                       # Archived v2.0-attn-v2 presentation assets (pending ABC rebuild)
+└── presentation/                       # Rebuilt ABC presentation deck (14 core + 10 backup, PDF/PPTX, script & Q&A)
 ```

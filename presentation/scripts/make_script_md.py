@@ -5,9 +5,9 @@ from pptx import Presentation
 
 ROOT = Path(__file__).resolve().parents[1]
 prs = Presentation(ROOT / "AIAA4220_Project3_Presentation.pptx")
-tpl = (ROOT / "scripts/讲稿与QA准备_template.md").read_text()
+tpl = (ROOT / "scripts/讲稿与QA准备_template.md").read_text(encoding="utf-8")
 
-# Dynamically locate the Backup section divider so core slide count is flexible
+# Dynamically locate the Backup section divider
 backup_idx = len(prs.slides) + 1
 for idx, sl in enumerate(prs.slides, 1):
     ttl = sl.shapes.title.text_frame.text if sl.shapes.title is not None else ""
@@ -33,5 +33,5 @@ for i, s in enumerate(prs.slides, 1):
         script.append(f"### 备份 · 第 {i} 页 · {title}\n{n}\n")
 rows.append(f"| | **合计** | | | **{total} s = {total // 60} min {total % 60:02d} s** | |")
 out = tpl.replace("__TIMELINE__", "\n".join(rows)).replace("__SCRIPT__", "\n".join(script))
-(ROOT / "讲稿与QA准备.md").write_text(out)
+(ROOT / "讲稿与QA准备.md").write_text(out, encoding="utf-8")
 print(f"core slides: {backup_idx - 1} | total slides: {len(prs.slides)} | total talk seconds: {total}")
