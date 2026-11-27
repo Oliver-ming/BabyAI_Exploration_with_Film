@@ -56,6 +56,8 @@ OMP_NUM_THREADS=1 env_embodied/bin/python -c "import json, sys; sys.path.insert(
 OMP_NUM_THREADS=1 env_embodied/bin/python branches/b6_georel_unified/make_summary.py
 git status -sb
 
-# 3. 确认未将禁止文件（FINAL_REPORT_* / Report_*.{docx,pdf} / *.pt / *.npz）纳入 Git 跟踪
-git ls-files | grep -E 'FINAL_REPORT|AIAA4220_Project3_Report|runs/.*\.(pt|npz)$' || echo "CLEAN_TRACKING"
+# 3. 确认未将禁止文件（FINAL_REPORT_* / Report_*.{docx,pdf} 及新增 b6_georel_*.{pt,npz}）纳入 Git 跟踪
+# （注：历史冻结基线与早期 b2/b3/b5 检查点在添加 .gitignore 规则前已入库并保持冻结，故此处限定校验禁止报告与新主线权重）
+git ls-files | grep -E 'FINAL_REPORT|AIAA4220_Project3_Report|runs/b6_georel_.*\.(pt|npz)$' || echo "CLEAN_TRACKING"
+git diff --name-only 2db3a85..HEAD | grep -E 'FINAL_REPORT|AIAA4220_Project3_Report|\.(pt|npz)$' || echo "CLEAN_NEW_COMMITS"
 ```

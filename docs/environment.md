@@ -71,11 +71,11 @@ torch.cuda.is_available()  # False —— 锁定虚拟环境 env_embodied/ 使�
 |---|---|---|
 | 生成 5,000 条 `BabyAIBot` 专家轨迹（`data/expert_5000.pkl`） | **8.8 秒** | `src/gen_expert.py` |
 | 原冻结基线 `baseline_seed{0,1,2}`（`patience=5`，实跑 30 / 13 / 14 ep） | **57.2s / 26.3s / 26.8s** | `runs/baseline_seed*/config.json` |
-| 受控基线 `BC30`（`b3_bc30_seed{0,1,2}`，30 ep，223,071 参数） | **62.2s / 62.6s / 58.0s**（均值 `60.9s`） | `runs/b3_bc30_seed*/config.json` |
+| 受控基线 `BC30`（`b3_bc30_seed{0,1,2}`，30 ep，223,071 参数） | **62.2s / 62.6s / 58.0s**（均值 `61.0s`） | `runs/b3_bc30_seed*/config.json` |
 | 替代对照 `FiLM`（`b2_film_nwd_seed{0,1,2}`，30 ep，225,183 参数） | **67.7s / 62.3s / 68.0s**（均值 `66.0s`） | `runs/b2_film_nwd_seed*/config.json` |
 | 乘性消融 `A: Spatial-Softmax`（`b2_attn_spatial_softmax_attn_seed*`，225,183 参数） | **70.9s / 65.7s / 71.8s**（均值 `69.5s`） | `runs/b2_attn_spatial_softmax_attn_seed*/config.json` |
 | 留一消融 **`AB: Map-Inject`**（`b6_georel_s2_map1h_seed*`，100% 30 ep，225,471 参数） | **87.8s / 89.9s / 88.0s**（均值 **`88.6s`**） | `runs/b6_georel_s2_map1h_seed*/config.json` |
-| `AB` 步数对齐低数据（`f010 / f020 / f050`，各 3 seeds） | 均值 **`92.3s / 93.3s / 91.5s`** | `runs/b6_georel_s2_map1h_f*/config.json` |
+| `AB` 步数对齐低数据（`f010 / f020 / f050`，各 3 seeds） | 均值 **`92.2s / 93.3s / 91.5s`** | `runs/b6_georel_s2_map1h_f*/config.json` |
 | **★ 主修改 `ABC: Map + RelBias`**（`b6_georel_s3_map1h_relbias_seed*`，100% 30 ep，230,436 参数） | **170.6s / 165.6s / 167.7s**（均值 **`168.0s`**） | `runs/b6_georel_s3_map1h_relbias_seed*/config.json` |
 | `ABC` 步数对齐低数据（`f010 / f020 / f050`，各 3 seeds） | 均值 **`173.4s / 172.6s / 173.7s`** | `runs/b6_georel_s3_map1h_relbias_f*/config.json` |
 | 主线评估脚本 `eval_georel.py --workers 4`（12 组核心闭环+探针） | **14.8 秒** | `reports/b6_georel_results.json` |
