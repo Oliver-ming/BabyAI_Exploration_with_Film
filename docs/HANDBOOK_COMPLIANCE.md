@@ -22,7 +22,7 @@
 | A12 | 作图脚本 | ✅ | 主线：`branches/b6_georel_unified/make_summary.py`（确定性产出 4 组 300-DPI 图表与矢量 SVG：`reports/figures/b6_georel_unified/b6_{attention_comparison,scaling_curves,learning_curves}.png` 与 `b6_abc_architecture.{svg,png}`）；基线：`src/make_figures.py` |
 | A13 | 30–60 秒演示视频 | ✅ | **`videos/demo_abc_mainline.gif`**（149 帧、**39.6 秒**，严格位于 30–60 秒区间，同屏对比 `BC30 / FiLM / AB / ABC` 在 `4502 / 4501 / 4516 / 4568` 上的未见闭环轨迹，标注真实 `[solved/3]` 含 `BC30 4568 = 1/3`）；原基线存档视频保留在 `videos/demo_all.gif`（49 秒） |
 | A14 | 简短 README（安装/基线/主修改/评估/作图命令） | ✅ | `README.md` 提供完整可复现命令：`src/gen_expert.py --seed-set all`、`bash run_baseline.sh`、`bash branches/b6_georel_unified/run_attention_all.sh`、`make_summary.py`、`render_demo_abc.py` |
-| A15 | 团队贡献说明 | ⚠️ 模板就绪 | `docs/SUBMISSION.md` §3 已备好规范模板，提交前按小组成员实际分工填入姓名/学号 |
+| A15 | 团队贡献说明 | ✅ | `docs/SUBMISSION.md` §3 与 PPT 首页/B10 均已填写成员署名与分工（Yuming Zhang、Enzheng Zhu、Fanxi Jin） |
 | A16 | 生成式 AI 使用披露 | ✅ | `docs/AI_USAGE.md`（按手册 §7 完整披露工具、涵盖 B1–B5 → FiLM → Attn v2 → ABC 主线演进、人工核验及已拦截/修正的 AI 错误） |
 
 ---

@@ -243,7 +243,7 @@ for sh in s1.placeholders:
             r_._r.getparent().remove(r_._r)
         lines = [
             ("Track 2 · Cross-Modal Fusion · 1-Head Spatial Pointer + Feature Concat + 4-Head 2D RelBias", 15.0, GREY, False),
-            ("[Member 1 · ID]     [Member 2 · ID]     [Member 3 · ID]", 19.0, DARK, True),
+            ("Yuming Zhang     ·     Enzheng Zhu     ·     Fanxi Jin", 19.0, DARK, True),
             ("AIAA 4220 Project 3 · Embodied AI", 16.5, GREY, False),
         ]
         for i, (t_, sz, col, b_) in enumerate(lines):
@@ -797,13 +797,13 @@ tb(s, 0.35, 3.26, 9.30, 0.68, [
      ("Cursor, Antigravity IDE agents & Codex assisted with scaffolding training/eval/plotting scripts, slide layout, wording, and consistency audits. Zero numbers, trajectories, or citations were AI-generated; every value comes from deterministic 4090 runs/* & reports/*.json (full audit in docs/AI_USAGE.md).", {"size": 10.3, "color": DARK})],
 ], spacing=1)
 team_rows = [
-    ["Member", "Student ID", "Contributions (fill final names/IDs before submission — see docs/SUBMISSION.md)"],
-    ["[Member 1 · Speaker A]", "[ID]", "Baseline reproduction, early-stop audit, sanity checks, protocol & disjoint split"],
-    ["[Member 2 · Speaker B]", "[ID]", "ABC attention fusion architecture, AB/A/FiLM ablations, 4-point scaling & probes"],
-    ["[Member 3 · Speaker C]", "[ID]", "10-case diagnostics, 39.6 s demo GIF, failure taxonomy, cross-host audit & docs"],
+    ["Member", "Role", "Primary Contributions (all members can explain the full project — Handbook §7)"],
+    ["Yuming Zhang", "Speaker A", "Baseline reproduction, early-stop & seed-split audit, 4090 24-run scaling/probes & deck sync"],
+    ["Enzheng Zhu", "Speaker B", "ABC attention fusion architecture (georel_net.py), AB/ABC ablation & rigor framing"],
+    ["Fanxi Jin", "Speaker C", "10-case diagnostics, 39.6 s demo verification, failure taxonomy, cross-host audit & docs"],
 ]
-table(s, team_rows, 0.35, 3.99, 9.30, [1.85, 1.15, 6.30], size=9.8, row_h=0.252)
-notes(s, "【备份 B10｜C 负责回答】全部参考文献 [1]–[8]、手册 §7 生成式 AI 使用完整披露以及团队贡献表模板（提交前填写真实姓名与学号）。")
+table(s, team_rows, 0.35, 3.99, 9.30, [1.55, 1.00, 6.75], size=9.8, row_h=0.252)
+notes(s, "【备份 B10｜C 负责回答】全部参考文献 [1]–[8]、手册 §7 生成式 AI 使用完整披露以及三位团队成员（Yuming Zhang、Enzheng Zhu、Fanxi Jin）的分工说明。")
 
 
 # ==============================================================================

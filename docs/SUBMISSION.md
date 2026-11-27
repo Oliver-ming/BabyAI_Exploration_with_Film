@@ -9,14 +9,14 @@
 
 | # | 手册 §6 规定提交物 | 状态 | 仓库对应文件与真实状态说明 |
 |---|---|---|---|
-| 1 | **PPTX 与 PDF 格式的汇报幻灯片** | ✅ 已按 ABC 主线重建（提交前填写真实姓名/学号） | 仓库内 `presentation/AIAA4220_Project3_Presentation.{pptx,pdf}` 及 `presentation/讲稿与QA准备.md` 已全面重建为 **ABC 注意力融合主线**（14 页舒展核心正片 + 10 页备份 `B1–B10`，严格对应 `docs/ATTENTION_STORY.md` 全部要素与 `reports/b6_georel_summary.md` 规范 `4090` 数值，嵌入 39.6 s 对比 GIF，自动化校验 `verify_deck.py` 通过 `No issues.`）。严格对齐官方评分细则 **10 分钟 = 8 分钟陈述（精确 `480 s`）+ 2 分钟 Q&A**（3 位讲者 A/B/C 均发言：A `2:30` / B `3:05` / C `2:25`）；提交前仅需将首页与 B10 中的 `[Member 1–3 · ID]` 替换为真实姓名/学号 |
+| 1 | **PPTX 与 PDF 格式的汇报幻灯片** | ✅ 已按 ABC 主线重建 | 仓库内 `presentation/AIAA4220_Project3_Presentation.{pptx,pdf}` 及 `presentation/讲稿与QA准备.md` 已全面重建为 **ABC 注意力融合主线**（14 页舒展核心正片 + 10 页备份 `B1–B10`，严格对应 `docs/ATTENTION_STORY.md` 全部要素与 `reports/b6_georel_summary.md` 规范 `4090` 数值，嵌入 39.6 s 对比 GIF，自动化校验 `verify_deck.py` 通过 `No issues.`）。严格对齐官方评分细则 **10 分钟 = 8 分钟陈述（精确 `480 s`）+ 2 分钟 Q&A**（3 位讲者 A/B/C 均发言：A `2:30` / B `3:05` / C `2:25`），已补齐成员署名（Yuming Zhang、Enzheng Zhu、Fanxi Jin） |
 | 2 | **DOCX 与 PDF 格式的书面报告** | ⚠️ 待按 ABC 主线重建 | 本地未跟踪草稿 `reports/FINAL_REPORT_{EN,CN}.md` 与 `reports/AIAA4220_Project3_Report_{EN,CN}.{docx,pdf}`（由 `.gitignore` 排除出 Git）属于更早的 **FiLM 主线**版本，**尚未更新至 ABC 主线**。重建书面报告时请按 `docs/ATTENTION_STORY.md` 7 节映射与 `reports/b6_georel_summary.md` 重写，严守**正文 ≤ 6 页（含图表）+ Appendix A ≤ 1 页（团队贡献与 AI 披露）**限制 |
 | 3 | **代码仓库压缩包或可访问 URL** | ✅ | 完整仓库位于 `p3-babyai/`：冻结核心 `src/`、唯一主修改 `branches/b6_georel_unified/`、组件/替代对照与辅助支线 `branches/b{1,2_attn,2_film,3,4,5}_*/`，以及两个已封存历史主线分支/标签（`v1.0-film-archive` @ `30bcb35`、`v2.0-attn-v2-archive` @ `2e143d6`） |
 | 4 | **锁定的环境规格与完整 README 命令** | ✅ | `requirements-lock.txt`（36 包精确锁定）、`pyproject.toml`、`docs/environment.md`（双服务器 `4090` + 历史 `ai-precog-machine13` 溯源/耗时/commit）与 `README.md`（安装、数据生成、基线、**ABC 主修改 `run_attention_all.sh`**、汇总作图 `make_summary.py` 完整命令；注：旧 `run_film_main.sh` 保留为 FiLM 归档脚本） |
 | 5 | **原始结果文件（Raw result files）** | ✅ | 主线 ABC：`reports/b6_georel_results.json`、`reports/b6_georel_scaling.json`、`reports/b6_georel_extra_probes.json`、`reports/b6_georel_episodes.json`；基线与冻结对照：`reports/baseline_eval.json`、`reports/s7n4_transfer.json`、`reports/ablation_eval.json`、`reports/b2_attn_v2_*.json`、`reports/b2_film_*.json`、`reports/b5_data_eff_*.json`、`reports/failures/seed*.json` |
 | 6 | **处理后的汇总表、作图脚本与配置文件** | ✅ | 汇总表：`reports/b6_georel_summary.md`、`reports/figures/summary_table.md`、`reports/mission_breakdown.csv`；作图脚本：`branches/b6_georel_unified/make_summary.py`（确定性生成 `reports/figures/b6_georel_unified/` 下 4 组 300-DPI PNG + 矢量 SVG）、`src/make_figures.py`；配置与曲线：全部 24 组 `runs/b6_georel_*/{config,history,vocab}.json` 及历史 `runs/*/` |
 | 7 | **至少一段 30–60 秒演示视频** | ✅ | **`videos/demo_abc_mainline.gif`**（149 帧、**39.6 秒**，同屏展示 `BC30 / FiLM / AB / ABC` 在 `4502 / 4501 / 4516 / 4568` 的闭环对比，由 `branches/b6_georel_unified/render_demo_abc.py` 生成）；基线存档视频保留在 `videos/demo_all.gif`（49 秒） |
-| 8 | **团队贡献说明与生成式 AI 使用披露** | ✅ / ⚠️ | 生成式 AI 披露：`docs/AI_USAGE.md`（✅ 已同步至 ABC 主线并完整核验）；团队贡献表见下方 §3 模板（⚠️ 提交前填入组员真实姓名/学号与具体分工） |
+| 8 | **团队贡献说明与生成式 AI 使用披露** | ✅ | 生成式 AI 披露：`docs/AI_USAGE.md`（✅ 已同步至 ABC 主线并完整核验）；团队贡献表见下方 §3（已填写 Yuming Zhang、Enzheng Zhu、Fanxi Jin 署名与分工） |
 
 ---
 
@@ -32,13 +32,13 @@
 
 ---
 
-## 3. 团队贡献说明表（提交前按实际分工填写）
+## 3. 团队贡献说明表
 
-| 成员姓名 / 学号 | 主要负责工作 | 可独立解释的完整模块 |
+| 成员姓名 | 主要负责工作 | 可独立解释的完整模块 |
 |---|---|---|
-| （待填成员 1） | 环境锁定、基线复现与数据审计、双基线（`patience=5` vs `BC30`）与辅助支线整合 | 全项目实验协议、基线架构、评估指标与失败分类 |
-| （待填成员 2） | 主修改 `ABC` 注意力融合架构设计（`georel_net.py`）、`AB/ABC` 消融分析与 `docs/ATTENTION_STORY.md` 严谨性规范 | 全项目实验协议、`ABC` 数学形式（1-head A + B + 4-head C）、`AB vs ABC` 权衡与诊断边界 |
-| （待填成员 3） | `4090` 24 组完整复现与 4 点数据效率实验、统一 5 模型探针/10 案例核验、300-DPI 图表与 39.6 s 对比视频 | 全项目实验协议、跨机复现核验、样本效率曲线与失败轨迹归因 |
+| **Yuming Zhang** | 环境锁定、基线复现与数据审计、双基线（`patience=5` vs `BC30`）、`4090` 24 组复现与 4 点数据效率实验、PPT 重构与同步 | 全项目实验协议、基线架构、评估指标、跨机复现与失败分类 |
+| **Enzheng Zhu** | 主修改 `ABC` 注意力融合架构设计（`georel_net.py`）、`AB/ABC` 消融分析与 `docs/ATTENTION_STORY.md` 严谨性规范 | 全项目实验协议、`ABC` 数学形式（1-head A + B + 4-head C）、`AB vs ABC` 权衡与诊断边界 |
+| **Fanxi Jin** | 统一 5 模型探针与 10 案例轨迹核验、300-DPI 图表与 39.6 s 对比视频核对、失败归因与合规文档整合 | 全项目实验协议、样本效率曲线、10 案例失败轨迹归因与合规审计 |
 
 > 手册 §7 提示：每位团队成员均须理解并能回答关于**完整项目**（而非仅个人代码片段）的技术问题。
 

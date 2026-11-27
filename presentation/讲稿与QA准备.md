@@ -155,7 +155,7 @@ Q3（右图 ABC − AB）：C 赢得最高 val_acc（+0.5 pp）与最低接地�
 【备份 B9｜B 负责回答】已封存的 v2.0-attn-v2-archive（2e143d6）探索汇总表，说明前期 5 个代表变体如何收敛为最终单一主线 ABC 架构。
 
 ### 备份 · 第 25 页 · B10 · References, AI-use disclosure (§7) & team contributions
-【备份 B10｜C 负责回答】全部参考文献 [1]–[8]、手册 §7 生成式 AI 使用完整披露以及团队贡献表模板（提交前填写真实姓名与学号）。
+【备份 B10｜C 负责回答】全部参考文献 [1]–[8]、手册 §7 生成式 AI 使用完整披露以及三位团队成员（Yuming Zhang、Enzheng Zhu、Fanxi Jin）的分工说明。
 
 
 ## 2. 预计问答（18 题，围绕 ABC 注意力融合主线与科学严谨性红线）
