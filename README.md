@@ -1,106 +1,141 @@
-# BabyAI Grounded Language Imitation: Spatial & Relational Attention
+# BabyAI Grounded Language Imitation: Single-Frame ABC Attention Fusion
 
 [![AIAA 4220](https://img.shields.io/badge/Course-AIAA%204220%20Embodied%20AI-112B5C)](#)
 [![Track 2](https://img.shields.io/badge/Track%202-BabyAI%20GoToLocal-0F766E)](#)
-[![Branch](https://img.shields.io/badge/Mainline-main%20%7C%20attention--mainline-2563EB)](#)
-[![FiLM Archive](https://img.shields.io/badge/Archive-archive%2Ffilm--mainline%20(v1.0--film--archive)-0E9664)](#repository-branches--archival-structure)
+[![Mainline](https://img.shields.io/badge/Mainline-ABC%20Attention%20Fusion-7C3AED)](#primary-modification-single-frame-abc-attention-fusion)
+[![Archives](https://img.shields.io/badge/Archives-v1.0--film%20%7C%20v2.0--attn--v2-475569)](#repository-branches--archival-structure)
 
-A controlled, mechanistic investigation of **cross-modal fusion inductive biases** for grounded language imitation learning in MiniGrid / BabyAI (`BabyAI-GoToLocalS6N3-v0`), following the AIAA 4220 Project 3 Track 2 protocol (`≤ 5,000` expert episodes, `≤ 30` epochs, `n = 3` initialization seeds, checkpoint strictly selected by `val_action_acc`, closed-loop evaluation on `300` unseen seeds per benchmark, population SD `ddof=0`).
+A controlled, mechanistic study of **cross-modal fusion** for grounded language imitation learning in MiniGrid / BabyAI (`BabyAI-GoToLocalS6N3-v0`), following the AIAA 4220 Project 3 Track 2 protocol (`≤ 5,000` expert episodes, `≤ 30` epochs, `n = 3` initialization seeds `{0, 1, 2}`, checkpoint selected strictly by `val_action_acc`, closed-loop evaluation on `300` unseen seeds per benchmark, population SD `ddof=0`).
+
+- **One Primary Comparison (Handbook §3.2):** Controlled 30-epoch late-concat baseline **`BC30`** (`223,071` params) vs single-frame **`ABC` Attention Fusion** (`s3_map1h_relbias`, `230,436` params, `+7,365`, all weights trained end-to-end).
+- **Supporting Controls & Component Ablations:** **`AB`** (`s2_map1h`, `225,471` params, leave-one-component-out `ABC − C`), **`A`** (`spatial_softmax_attn`, `225,183` params, multiplicative fusion ablation), and **`FiLM`** (`film_nwd`, `225,183` params, strong alternative channel-conditioning control).
 
 <p align="center">
-  <img src="presentation/assets/demo_attention_laws.gif" alt="3-column closed-loop rollout demo: BC30 vs Channel FiLM vs Spatial & Relational Attention (40.8 s)" width="760"/>
+  <img src="videos/demo_abc_mainline.gif" alt="ABC mainline side-by-side closed-loop rollout demo: BC30 vs FiLM vs AB vs ABC (39.6 s)" width="820"/>
 </p>
 <p align="center">
-  <em>Deterministic unseen-seed rollouts (40.8 s): <b>Clip 1 (seed 4502)</b> crowded distractors where both BC30 &amp; Channel FiLM fail (0/3) while MH-Relational solves 3/3 in 7 steps · <b>Clip 2 (seed 4501)</b> v1 Spatial-Softmax obstacle erasure (1/3) fixed by Map-Inject &amp; MH-Relational (3/3 in 8 steps) · <b>Clip 3 (seed 4516)</b> same-color grounding · <b>Clip 4 (seed 4568)</b> single-frame POMDP blind-spot limit.</em>
+  <em>Deterministic unseen-seed rollouts on <code>4090</code> checkpoints (<code>videos/demo_abc_mainline.gif</code>, 39.6 s, 149 frames): <b>4502</b> crowded distractors (BC30 0/3, FiLM 0/3 → AB 3/3, ABC 3/3 in 7 steps) · <b>4501</b> obstacle detour (BC30 1/3, A 1/3 → ABC 3/3 in 8 steps, AB 2/3) · <b>4516</b> same-color distractor (BC30 0/3 → ABC 3/3 in 8 steps, AB 2/3) · <b>4568</b> behind-back 7×7 blind spot (BC30 1/3 [seed 1, 3 steps], FiLM/A/AB/ABC 0/3).</em>
 </p>
 
 ---
 
-## Quick Navigation (Deliverables & Documentation)
+## Quick Navigation (Documentation, Data & Deliverables)
 
-| Deliverable | Path | Description |
+| Artifact | Path | Scope & Status |
 |---|---|---|
-| **Presentation Deck (PPTX / PDF)** | [`presentation/AIAA4220_Project3_Presentation.pptx`](presentation/AIAA4220_Project3_Presentation.pptx) · [`.pdf`](presentation/AIAA4220_Project3_Presentation.pdf) | 29-slide Attention-protagonist presentation (`15` spacious core slides = `480 s` + `13` backup slides `B1–B13`, illustrated with custom vector SVGs) |
-| **Editable Vector SVG Diagrams** | [`presentation/assets/svg/`](presentation/assets/svg/) | 8 standalone W3C vector `.svg` architecture diagrams, flowcharts & POMDP schematics |
-| **Speaker Script & Q1–Q18 Defense Bank** | [`presentation/讲稿与QA准备.md`](presentation/讲稿与QA准备.md) | Word-for-word 3-speaker timeline (`480 s`) + `18` technical Q&A items traced to raw JSONs |
-| **Literature Survey & Mechanistic Synthesis** | [`branches/b2_attn/LITERATURE_AND_ANALYSIS.md`](branches/b2_attn/LITERATURE_AND_ANALYSIS.md) | Verified papers, MiniGrid/BabyAI open-source survey, and full mathematical/empirical analysis |
-| **Attention v2 Summary & Raw JSONs** | [`reports/b2_attn_v2_summary.md`](reports/b2_attn_v2_summary.md) · [`reports/`](reports/) | 14-model benchmark, `10%–100%` scaling (`b2_attn_v2_scaling.json`), feature-space SNR/drift (`b2_attn_v2_feature_mechanics.json`), probe & failure logs |
+| **Focused ABC Study Summary** | [`reports/b6_georel_summary.md`](reports/b6_georel_summary.md) | Complete 5-model tables, `10/20/50/100%` scaling, 10-case audit, per-mission breakdown, Probe 1 & cross-host provenance |
+| **ABC Mainline Narrative & Red Lines** | [`docs/ATTENTION_STORY.md`](docs/ATTENTION_STORY.md) | Research scope, 9-slide / 6-page outline, 3 diagnostic questions, scientific-rigor boundaries |
+| **ABC Implementation & Scripts** | [`branches/b6_georel_unified/`](branches/b6_georel_unified/) | `georel_net.py`, `train_georel.py`, `eval_georel.py`, `eval_scaling_and_probes.py`, `make_summary.py`, `run_attention_all.sh` |
+| **Raw Machine-Readable JSONs** | [`reports/b6_georel_results.json`](reports/b6_georel_results.json) · [`b6_georel_scaling.json`](reports/b6_georel_scaling.json) · [`b6_georel_extra_probes.json`](reports/b6_georel_extra_probes.json) | Canonical `4090` 5-model benchmark, 4-point scaling, unified probes, all 10 cases, `4090` vs `ai-precog-machine13` audit |
+| **Handbook Compliance & Submission** | [`docs/HANDBOOK_COMPLIANCE.md`](docs/HANDBOOK_COMPLIANCE.md) · [`docs/SUBMISSION.md`](docs/SUBMISSION.md) | Line-by-line mapping to AIAA 4220 Handbook §2/§3.2/§5/§6/§7 and disclosed deviations |
+| **10-Case Trajectory Analysis** | [`docs/CASE_ANALYSIS.md`](docs/CASE_ANALYSIS.md) | Step-by-step analysis across all 10 diagnostic test seeds (`BC30 / FiLM / A / AB / ABC`) |
+| **Hardware, Software & AI Disclosure** | [`docs/environment.md`](docs/environment.md) · [`docs/AI_USAGE.md`](docs/AI_USAGE.md) | Dual-server provenance (`4090` + `ai-precog-machine13`), locked versions, honest AI-use log |
+| **All Research Branches Overview** | [`branches/README.md`](branches/README.md) | Frozen contract + `b6_georel_unified` (primary), `b2_film`, `b2_attn`, `b1`, `b3`, `b4`, `b5` |
+| **Archived v2 Presentation Deck** | [`presentation/`](presentation/) *(v2 archive — pending ABC rebuild)* | Archived `v2.0-attn-v2` slides/script (`Spatial-SS` / `MH-Rel`); **not** the final ABC presentation deck — rebuild using [`docs/ATTENTION_STORY.md`](docs/ATTENTION_STORY.md) |
 
 ---
 
 ## Repository Branches & Archival Structure
 
-| Branch / Tag | Status | Contents |
-|---|---|---|
-| **`main`** & **`attention-mainline`** | **Active Mainline** | Spatial & Relational Attention mainline: 14 controlled models (`223k–231k` params), 10%–100% step-matched scaling (`reports/b2_attn_v2_scaling.json`), hidden-layer SNR & background-drift probe (`probe_feature_mechanics.py`), verified literature & open-source survey (`branches/b2_attn/LITERATURE_AND_ANALYSIS.md`), and 29-slide SVG-illustrated presentation deck (`presentation/`). |
-| **`archive/film-mainline`** & tag **`v1.0-film-archive`** | **Sealed Archive** | Preserved snapshot (`30bcb35`) of the earlier Channel FiLM mainline + FiLM presentation deck. |
+| Branch / Tag | Commit | Status | Contents |
+|---|---|---|---|
+| **`main`** | *Active* | **Active Mainline (`ABC`)** | Single-frame **ABC Attention Fusion** (`branches/b6_georel_unified/`), complete 24-run `4090` reproduction (`10/20/50/100%` scaling), unified 5-model probes, 10-case audit, `videos/demo_abc_mainline.gif`, 300-DPI figures + SVG schematic, harmonized docs. |
+| **`archive/attn-v2-mainline`** / tag **`v2.0-attn-v2-archive`** | `2e143d6` | **Sealed Archive** | Preserved snapshot of the 14-model Attention v1+v2 exploration (`branches/b2_attn/`) and v2 presentation deck. |
+| **`archive/film-mainline`** / tag **`v1.0-film-archive`** | `30bcb35` | **Sealed Archive** | Preserved snapshot of the earlier Channel FiLM mainline (`branches/b2_film/`) and FiLM report/presentation assets. |
 
 ---
 
-## Core Scientific Narrative: Why Spatial & Relational Attention Beats Channel FiLM
-
-Rather than treating cross-modal fusion as a black-box accuracy race, this study establishes a **three-stage mechanistic causal chain** across identically controlled `~225k`-parameter networks inserted strictly between `ReLU(Conv1)` and `Conv2`:
-
-1. **Stage 0 → Stage 1 (`BC30 Late Concat` → `Channel FiLM / Chaplot GA`) — Solving Late Linear Binding Failure**
-   - In the frozen `BCNet` baseline (`223,071` params), the visual CNN is completely mission-blind (`Δh2 = 0.000` under color swaps). Flattening `7×7×32 → 1,568` before meeting `ℓ ∈ ℝ^32` forces a single linear layer `Linear(1604 → 128)` to approximate multiplicative `(color ∧ type)` conjunctions, yielding color-swap sensitivity `0.051` and `38.3 / 300` representation failures (`S6N3 = 0.814`, `S8N6 = 0.490`).
-   - Early channel conditioning (`FiLM`: `H' = (1 + Δγ(ℓ)) ⊙ H + Δβ(ℓ)`) injects multiplicative attribute filtering before `Conv2`, cutting representation failures from `38.3 → 6.3` (`S6N3 = 0.959`).
-
-2. **Stage 1 → Stage 2 (`Channel FiLM` → `Spatial-Softmax Attention` at *Identical* `225,183` Params) — Why Cross-Cell Competition Wins**
-   - **Mathematical Contrast**: FiLM broadcasts the *exact same* `(Δγ, Δβ)` to all 49 grid cells with **zero inter-cell competition**, whereas Spatial-Softmax (`α = softmax_49(⟨W_q ℓ, W_k H⟩ / √C)`, `H' = (49·α) ⊙ H`) introduces a global 49-cell partition function where a conjunctive `(color ∧ type)` target suppresses partial-match distractors exponentially by `exp(Δs)`.
-   - **Direct Feature-Space Proof (`150` visible-target scenes × `3` seeds, `probe_feature_mechanics.py`)**:
-     - Immediately post-fusion (`h_mod`), FiLM's Target / Max-Distractor L2 norm ratio is only **`1.005` (`S6N3`)** and drops below parity to **`0.939` (`S8N6`)** (Chaplot GA: `1.029 / 0.957`), while additive `Δβ` leaks high background drift (**`0.787`** on `S8N6`, spatial selectivity only **`1.90×`**). As distractor count grows (`N = 3 → 4 → 6`), un-suppressed distractor energy accumulates as `O(N-1)`, dragging FiLM down from `0.959 → 0.900 → 0.738` and failing crowded `seed 4502` (`0/3`).
-     - At the **exact same `225,183` parameters**, `Spatial-Softmax` raises `h_mod T/max(D)` to **`7.669×` (`S6N3`) / `5.193×` (`S8N6`)** and spatial selectivity to **`3.59×`**, lifting zero-shot `S7N4` to **`0.964` (`+6.4%`)**, `S8N6` to **`0.887` (`+14.9%`)**, solving `seed 4502` (`3/3`), and hitting **`0.802` (`10%`)**, **`0.898` (`20%`**, beating `100%`-data `BC30` `0.814` by `+8.4%`), and **`0.958` (`50%`**, matching `100%`-data `FiLM` `0.959` at half the data!) on step-matched data.
-
-3. **Stage 2 → Stage 3 (`v2 Attention Improvements`) — Three Verified Attention Design Laws**
-   - **Law 1 · Translation Equivariance (`NoPE` beats absolute `pos_emb`)**: Standard `Cross-MHA` uses learned `(1, 49, 32)` `pos_emb`, producing the worst `S8N6` background drift (`0.823`) and dropping to `0.747`. Removing `pos_emb` alone (`cross_mha_nopos`) cuts drift to `0.749` and lifts `S8N6` by **`+6.2%` (`0.747 → 0.809`)**.
-   - **Law 2 · Decoupled Geometry Preservation (`Attn-Map-Inject`)**: Pure multiplicative `Spatial-Softmax` suppresses blocking obstacles on `seed 4501` down to `0.60×` (seed 2: `0.16×`), dropping `4501` detours to `1/3`. Keeping `h1` unmodified (`1.0×`) and concatenating 4 spatial softmax maps directly into `Conv2(36→32)` achieves the **lowest background drift (`0.568 / 0.569`)** and solves `4501` **`3/3` in optimal `8/8/8` steps** (`S6N3 = 0.969`).
-   - **Law 3 · Egocentric Relational Message Passing (`MH-Spatial-Relational`)**: Stacking `49×49` multi-head self-attention with smooth normalized 2D coordinates (`Linear(2, 32)` on `[-1, 1]^2`, inspired by Zambaldi et al. ICLR 2019) onto 4-head residual spatial softmax achieves the **highest `S6N3` (`0.972 ± 0.004`)**, **highest `S8N6` partial-match SNR (`2.430`)**, **lowest total failures (`8.3/300`) and representation failures (`2.3/300`, `attribute_confusion = 1.0`)**, and solves **both `4501` (`3/3`) and `4502` (`3/3`)**.
-   - **Honest Tradeoff & Hard Limit**: Single-head `Spatial-Softmax` / `Res-Spatial-Softmax` match `GoToLocal`'s single-target retrieval structure with minimal degrees of freedom (best OOD `S8N6 = 0.888`, best `20%` data `0.898`), whereas `MH-Spatial-Relational` excels at in-distribution precision (`0.972`) and blocked detours (`3/3`). Meanwhile, all single-frame policies fail out-of-view blind-spot `seed 4568` (`0/3`), marking the partial-observability boundary where memory or DAgger is required.
-
----
-
-## Master Benchmark Results (`mean ± SD`, `ddof=0`, `n = 3` seeds × `300` unseen episodes)
-
-| Method | Family | Params | `S6N3` (6×6) | `S7N4` (7×7 OOD) | `S8N6` (8×8 OOD) | `20%` Data S6 / S7 | Fails /300 (`Repr+Cov`) | `4501` / `4502` |
-|---|---|---:|---:|---:|---:|---:|---:|---:|
-| `bc30` | Late Concat (control) | 223,071 | 0.814 ± 0.045 | 0.697 ± 0.056 | 0.490 ± 0.019 | 0.742 / 0.627 | 55.7 (`38.3+17.3`) | 1/3 · 0/3 |
-| `film_nwd` | Channel FiLM | 225,183 | 0.959 ± 0.006 | 0.900 ± 0.021 | 0.738 ± 0.031 | 0.814 / 0.750 | 12.3 (`6.3+6.0`) | 2/3 · 0/3 |
-| `gated_attn_chaplot` | Channel Sigmoid Gate (AAAI 18) | 224,127 | 0.953 ± 0.007 | 0.891 ± 0.032 | 0.754 ± 0.026 | — | 14.0 (`9.0+5.0`) | **3/3** · 0/3 |
-| `spatial_attn_gate` (v1) | Unnormalized Spatial Gate | 225,184 | 0.963 ± 0.012 | 0.929 ± 0.037 | 0.808 ± 0.029 | 0.850 / 0.818 | 11.0 (`4.7+6.3`) | 1/3 · **3/3** |
-| **`spatial_softmax_attn` (v1)** | **Competitive Spatial Softmax** | **225,183** | **0.971 ± 0.003** | **0.964 ± 0.010** | **0.887 ± 0.018** | **0.898 / 0.854** | 8.7 (`3.7+5.0`) | 1/3 · **3/3** |
-| `cross_attn_mha` (v1) | Grid→Token MHA (abs `pos_emb`) | 228,928 | 0.966 ± 0.004 | 0.890 ± 0.039 | 0.747 ± 0.054 | 0.867 / 0.814 | 10.3 (`5.3+5.0`) | **3/3** · 2/3 |
-| `cross_mha_nopos` (v2) | Grid→Token MHA (`NoPE`) | 227,360 | 0.963 ± 0.005 | 0.909 ± 0.028 | 0.809 ± 0.027 | — | 11.0 (`5.0+6.0`) | 1/3 · **3/3** |
-| `film_spatial_attn` (v1) | Serial FiLM → Spatial Gate | 227,296 | 0.959 ± 0.006 | 0.939 ± 0.023 | 0.788 ± 0.043 | 0.848 / 0.756 | 12.3 (`6.0+6.3`) | 1/3 · 1/3 |
-| `film_cross_mha` (v1) | Serial FiLM → Cross-MHA | 231,040 | 0.963 ± 0.003 | 0.926 ± 0.008 | 0.794 ± 0.021 | — | 11.0 (`4.3+6.7`) | 1/3 · 1/3 |
-| **`res_spatial_softmax` (v2)** | **Residual Spatial Softmax** | **225,184** | 0.968 ± 0.002 | 0.960 ± 0.009 | **0.888 ± 0.028** | **0.886 / 0.837** | 9.7 (`3.7+6.0`) | 0/3 · **3/3** |
-| `mh_res_spatial_softmax` (v2) | 4-Head Residual Softmax | 225,187 | 0.959 ± 0.006 | 0.920 ± 0.023 | 0.824 ± 0.007 | 0.818 / 0.759 | 12.3 (`5.7+6.7`) | 0/3 · 2/3 |
-| **`attn_map_inject` (v2)** | **Uncorrupted Map Concat `[h1; M]`** | **226,335** | **0.969 ± 0.008** | 0.919 ± 0.006 | 0.782 ± 0.026 | 0.854 / 0.792 | 9.3 (`3.0+6.3`) | **3/3** · 2/3 |
-| `token_coattn_spatial` (v2) | Word-Grid Spatial Co-Attention | 227,435 | 0.962 ± 0.013 | 0.940 ± 0.019 | 0.802 ± 0.034 | 0.846 / 0.778 | 11.3 (`5.7+5.7`) | 2/3 · **3/3** |
-| **`mh_spatial_relational` (v2)** | **MH-Res + Ego Relational Attn** | **229,572** | **0.972 ± 0.004** | 0.919 ± 0.040 | 0.827 ± 0.024 | 0.841 / 0.802 | **8.3 (`2.3+6.0`)** | **3/3** · **3/3** |
-
----
-
-## Architecture & Operator Schematics (Vector SVG)
+## Primary Modification: Single-Frame ABC Attention Fusion
 
 <p align="center">
-  <img src="presentation/assets/svg_slide06_competition.png" alt="Spatial-Softmax vs Channel FiLM at identical 225,183 parameters" width="840"/>
+  <img src="reports/figures/b6_georel_unified/b6_abc_architecture.png" alt="Single-Frame ABC Attention Fusion Pipeline" width="880"/>
 </p>
-<p align="center">
-  <img src="presentation/assets/svg_slide08_relational.png" alt="MH-Spatial-Relational & Token-CoAttn architecture" width="840"/>
-</p>
+
+In the frozen `BCNet` baseline (`223,071` params), the visual CNN (`ObjEmb(11→8) → Conv1(24→32) → Conv2(32→32)`) processes the `7×7×3` symbolic observation without mission input; the `32`-dim language embedding meets vision only after `Flatten(1568)` in `Linear(1604→128)`. Empirically, late concatenation suffers heavy attribute/distractor errors (`38.3 / 300` heuristic grounding failures, `0.051` color-swap flip rate, `S6N3 = 0.814`).
+
+**ABC (`GeoRelBCNet`, `s3_map1h_relbias`, `230,436` params)** introduces early spatial-relational fusion between `ReLU(Conv1)` and `Flatten` while keeping the visual/language stems, policy head, dataset, optimizer (`Adam lr=1e-3, wd=0`), 30-epoch schedule, and `val_action_acc` selection identical (all weights remain trainable):
+
+1. **Component A — 1-Head Spatial Pointer (`SpatialPointer1H`, `+2,112` params):** Computes a normalized language-conditioned spatial attention map `M = 49 · softmax_49(⟨W_q ℓ, Conv1×1(H)⟩ / √32) ∈ ℝ^{1×7×7}`, matching `GoToLocal`'s single-target retrieval structure with minimal degrees of freedom.
+2. **Component B — Raw-Feature Map Concatenation (`[H; M] → Conv2(33→32)`, `+288` params):** Rather than multiplicatively gating `H` (as in `A: M ⊙ H`, which can attenuate non-target obstacles), `B` concatenates uncorrupted `H` with `M` into `Conv2(33→32)` (`AB = 225,471` params). Preserving `H` at the concatenation boundary enables downstream layers to access obstacle geometry, though preservation alone does not guarantee detour success.
+3. **Component C — 4-Head 2D Relative-Bias Self-Attention (`RelBiasRelationalBlock`, `+4,965` params):** Applies `LayerNorm` and `49×49` 4-head self-attention with a learned `13×13` 2D relative offset bias `B[h, Δy, Δx]` and zero-initialized residual scale `α_rel` (`H_out = H_2 + α_rel · OutProj`). Sharing offset biases across grid pairs enables non-local spatial interaction across the `7×7` view, but **does not imply strict translation equivariance** of the finite-view policy with `Flatten`.
 
 ---
 
-## Visual Mechanistic Evidence
+## Core Results (`4090` Reproducible Checkpoints · `n = 3` Seeds · `ddof = 0`)
 
-### 1. Full v1 + v2 Attention Benchmark (3 Scales, 20% Low-Data, Failure Taxonomy)
-![Attention v2 Benchmark](reports/figures/b2_attn/b2_attn_v2_benchmark.png)
+### 1. Primary Comparison (`BC30` vs `ABC`) & Original Baseline Anchor
 
-### 2. Feature-Space Proof: Hidden SNR, Spatial Selectivity & Background Drift (`150` Scenes × `3` Seeds)
-![Feature Mechanics Proof](reports/figures/b2_attn/b2_attn_v2_feature_mechanics.png)
+*Protocol disclosure (Handbook §5):* The original frozen baseline (`runs/baseline_seed*`) used `patience=5` early stopping and stopped prematurely on seeds 1–2 (`S6N3 = 0.747 ± 0.093`). Removing early stopping (full 30 epochs, checkpoint selected strictly by `val_action_acc`) defines the fair baseline `BC30` (`0.814 ± 0.045`). Baseline sanity checks (`reports/baseline_eval.json`): `always_forward` (`56.4%` train action share) scores only `0.060` closed-loop Success; `uniform_random` scores `0.543`.
 
-### 3. Diagnostic Mechanisms: `seed 4501` Obstacle Check, `NoPE` Scale Curve & `Token-CoAttn` Emergent Heads
-![Attention Diagnostic Mechanisms](reports/figures/b2_attn/b2_attn_v2_mechanisms.png)
+| Method | Params | `S6N3` Success | Mean Return | Median Len (steps) | `Val Acc` | `S7N4` (OOD) | `S8N6` (OOD) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Original Baseline (`patience=5`, frozen) | 223,071 | 0.747 ± 0.093 | 0.656 ± 0.084 | 4.000 ± 0.000 | 0.843 ± 0.033 | 0.674 ± 0.082 | — |
+| `BC30` (Controlled Baseline) | 223,071 | 0.814 ± 0.045 | 0.723 ± 0.037 | 4.000 ± 0.000 | 0.873 ± 0.013 | 0.697 ± 0.056 | 0.490 ± 0.019 |
+| **`ABC: Map + RelBias` (Primary)** | **230,436** | **0.976 ± 0.004** | **0.887 ± 0.004** | **3.000 ± 0.000** | **0.984 ± 0.003** | **0.943 ± 0.026** | **0.813 ± 0.014** |
+
+- **Paired gain `ABC − BC30` on `S6N3`:** **`+0.161 ± 0.044`** (`3/3` seeds positive: `0.877→0.977`, `0.797→0.980`, `0.770→0.970`), `S7N4 +24.67 pp`, `S8N6 +32.33 pp`, zero extra expert episodes.
+- **Cross-host reproducibility:** Historical `ai-precog-machine13` (`2db3a85`) obtained `ABC S6N3 = 0.974 ± 0.002`, `S7N4 = 0.944 ± 0.009`, `S8N6 = 0.814 ± 0.009` (`4090 − machine13`: `+0.11 / -0.11 / -0.11 pp`, identical dataset `SHA256: a57bdcd107d1...`; full comparison in [`reports/b6_georel_summary.md`](reports/b6_georel_summary.md#23-cross-host-reproduction-verification-4090-vs-historical-ai-precog-machine13--2db3a85)).
+
+### 2. Component Ablations, Alternative Control & 4-Point Scaling (`10%–100%`)
+
+| Method | Role | Params | `S6N3` (100%) | `S7N4` (100%) | `S8N6` (100%) | `10%` S6 / S7 | `20%` S6 / S7 | `50%` S6 / S7 | Fails /300 (`Grd+Cov`) | Probe 1 Color / Type |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `BC30` | Baseline | 223,071 | 0.814 ± 0.045 | 0.697 ± 0.056 | 0.490 ± 0.019 | 0.722 / 0.564 | 0.742 / 0.627 | 0.751 / 0.634 | 55.7 (`38.3+17.3`) | 0.051 / 0.226 |
+| **`ABC`** | **Primary** | **230,436** | **0.976 ± 0.004** | **0.943 ± 0.026** | **0.813 ± 0.014** | **0.812 / 0.710** | **0.882 / 0.802** | **0.968 / 0.891** | **7.3 (`1.7+5.7`)** | **0.297 / 0.356** |
+| `A` | Multiplicative ablation | 225,183 | 0.971 ± 0.003 | 0.964 ± 0.010 | 0.887 ± 0.018 | 0.802 / 0.732 | 0.898 / 0.854 | 0.958 / 0.911 | 8.7 (`3.7+5.0`) | 0.295 / 0.367 |
+| `AB` | Remove C (`ABC − C`) | 225,471 | 0.979 ± 0.003 | 0.949 ± 0.028 | 0.853 ± 0.050 | 0.802 / 0.740 | 0.883 / 0.853 | 0.970 / 0.934 | 6.3 (`2.0+4.3`) | 0.285 / 0.333 |
+| `FiLM` | Alternative control | 225,183 | 0.959 ± 0.006 | 0.900 ± 0.021 | 0.738 ± 0.031 | 0.733 / 0.633 | 0.814 / 0.750 | 0.929 / 0.873 | 12.3 (`6.3+6.0`) | 0.268 / 0.299 |
+
+**Honest Interpretation & Limitations:**
+- **A+B drives the primary improvement over `BC30`:** Both `AB` (`0.979`) and `ABC` (`0.976`) lift `S6N3` by `~+16 pp`, cut heuristic grounding failures by `~95%`, reach `~0.80–0.81` at just `10%` data (`450` episodes, nearly matching `100%` `BC30`), and exceed `100%` `FiLM` (`0.959`) already at `50%` data (`AB 0.970`, `ABC 0.968`).
+- **Calibrated `AB vs ABC` tradeoff (no monotonic overclaim):** Isolating Component **C** (`ABC − AB` on `4090`) yields `S6N3 -0.33 pp`, `S7N4 -0.56 pp`, `S8N6 -4.00 pp`, and `-3.0` to `-5.1 pp` on low-data `S7N4` (consistent with `ai-precog-machine13` where `ABC − AB` was `S6N3 +0.00 pp`, `S7N4 -1.56 pp`, `S8N6 -1.44 pp`). While `ABC` attains the highest `val_action_acc` (`0.984`), lowest grounding errors (`1.667/300`), highest Probe 1 color-swap flip (`0.297`), and `3/3` on `4501` & `4516` (`4090`), Component **C** is **not** proven necessary for closed-loop success and trades OOD/low-data generalization for extra relational capacity (`+4,965` params). With `n = 3` seeds, small differences are not claimed statistically significant.
+- **Fair control positioning:** `FiLM` (`0.959` S6N3, `0.900` S7N4) is a strong alternative channel-conditioning control (`+14.4 pp` over `BC30`), not a failed baseline.
+- **Diagnostic boundaries:** Probe 1 action flips measure responsiveness rather than correctness. Supplementary feature-geometry norms (`b6_georel_extra_probes.json#/probe2_feature_geometry_all5`) are **never** ranked across multiplicative (`A`, `FiLM`) vs concatenated (`[H; M]` in `AB`/`ABC`) operators. On behind-back blind-spot `seed 4568`, `BC30` solves `1/3` (`seed 1`, 3 steps) while `FiLM/A/AB/ABC` score `0/3`, marking a partial-observability boundary without claiming universal single-frame impossibility.
+
+---
+
+## Visual Evidence (300 DPI)
+
+### 1. 5-Model Controlled Benchmark, Probe 1 Responsiveness & Heuristic Failure Taxonomy
+![ABC Benchmark, Probe 1 and Failures](reports/figures/b6_georel_unified/b6_attention_comparison.png)
+
+### 2. 4-Point Step-Matched Data Efficiency (`10% / 20% / 50% / 100%` on `S6N3` & `S7N4`)
+![4-Point Step-Matched Scaling Curves](reports/figures/b6_georel_unified/b6_scaling_curves.png)
+
+### 3. 3-Seed Training & Validation Dynamics (30 Epochs, All 5 Models)
+![3-Seed Learning Curves](reports/figures/b6_georel_unified/b6_learning_curves.png)
+
+---
+
+## Reproducing the ABC Mainline & Frozen Baseline
+
+All experiments use deterministic single-threaded CPU execution (`OMP_NUM_THREADS=1`, Python `3.12.14`, PyTorch `2.15.0+cpu`, MiniGrid `3.2.0`, Gymnasium `1.4.0`; locked in [`requirements-lock.txt`](requirements-lock.txt)):
+
+```bash
+# 0. Activate locked environment & headless SDL
+source env_embodied/bin/activate
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy
+
+# 1. (Optional) Regenerate frozen 5,000-episode expert dataset (leak-free split)
+python src/gen_expert.py --seed-set all
+
+# 2. (Optional) Reproduce frozen early-stopped baseline & baseline figures
+bash run_baseline.sh
+
+# 3. Train & evaluate all 24 AB/ABC runs (10/20/50/100% x 3 seeds), 4-point scaling & 5-model probes
+bash branches/b6_georel_unified/run_attention_all.sh
+
+# 4. Regenerate focused markdown summary & all 300-DPI figures + SVG schematic (no simulator needed)
+python branches/b6_georel_unified/make_summary.py
+
+# 5. (Optional) Re-render the 39.6 s side-by-side ABC demo GIF
+python branches/b6_georel_unified/render_demo_abc.py
+
+# 6. Validate result schema integrity
+python -c "import json, sys; sys.path.insert(0, 'branches/b6_georel_unified'); import study; study.validate_results(json.load(open('reports/b6_georel_results.json'))); print('VALIDATE_OK')"
+```
+
+*(Archived helper script `run_film_main.sh` reproduces the earlier `v1.0-film-archive` FiLM control branch.)*
 
 ---
 
@@ -108,61 +143,23 @@ Rather than treating cross-modal fusion as a black-box accuracy race, this study
 
 ```text
 p3-babyai/
-├── src/                                # Frozen baseline (BCNet, BabyAIBot data gen, eval_closed_loop.py)
+├── src/                                # Frozen baseline (BCNet, gen_expert.py, eval_closed_loop.py, render_episodes.py)
 ├── branches/
-│   ├── b2_film/                        # B2 Channel FiLM (archived mainline reference & counterfactual probe)
-│   ├── b2_attn/                        # Core Attention v1 + v2 mechanistic suite
-│   │   ├── attn_net.py                 # v1: Spatial-Gate, Spatial-Softmax, Cross-MHA, FiLM+Spatial, FiLM+MHA
-│   │   ├── attn_v2_net.py              # v2: Chaplot GA, NoPE, Res-SS, MH-Res-SS, Map-Inject, Token-CoAttn, MH-Rel
-│   │   ├── train_attn.py / train_attn_v2.py
-│   │   ├── run_train_all.sh / run_train_v2_all.sh
-│   │   ├── eval_and_analyze.py / eval_v2_and_analyze.py
-│   │   ├── probe_feature_mechanics.py  # Hidden-layer SNR, spatial selectivity & background drift probe
-│   │   └── LITERATURE_AND_ANALYSIS.md  # Verified papers, open-source repos & full mechanistic synthesis
-│   ├── b1_langenc/                     # Auxiliary: language encoder controls (GRU/Transformer/MLP)
-│   ├── b3_dagger/                      # Auxiliary: loop-unsticking DAgger (+6k–8.5k oracle labels)
-│   ├── b4_curriculum/                  # Auxiliary: curriculum pacing controls
-│   └── b5_data_eff/                    # Auxiliary: step-matched 10/20/50/100% scaling curves
-├── presentation/                       # 29-slide (15 core + 13 backup) Attention-centered presentation deck (.pptx, .pdf, script, renders)
-├── reports/                            # Machine-readable JSONs & 300-DPI figures (b2_attn_v2_*.json / *.png)
-└── runs/                               # Traceable config.json, history.json, vocab.json for every run
+│   ├── b6_georel_unified/              # ★ Primary Modification: ABC (s3_map1h_relbias) & AB (s2_map1h) + 4-pt scaling + probes
+│   ├── b2_attn/                        # Archived v1+v2 Attention exploration (includes frozen A: spatial_softmax_attn)
+│   ├── b2_film/                        # Alternative fusion control (FiLM) & counterfactual probe utilities
+│   ├── b1_langenc/                     # Auxiliary: language encoder controls (GRU / Transformer / DAN / PosMLP)
+│   ├── b3_dagger/                      # Auxiliary: BC30 early-stop diagnosis & orthogonal DAgger-lite
+│   ├── b4_curriculum/                  # Auxiliary: curriculum pacing & multi-scale spectrum
+│   └── b5_data_eff/                    # Auxiliary: step-matched BC/FiLM scaling & D4 equivariance
+├── docs/                               # ATTENTION_STORY.md, HANDBOOK_COMPLIANCE.md, SUBMISSION.md, CASE_ANALYSIS.md, environment.md, AI_USAGE.md
+├── reports/
+│   ├── b6_georel_summary.md            # Focused ABC summary report (auto-generated by make_summary.py)
+│   ├── b6_georel_{results,scaling,extra_probes,episodes}.json
+│   └── figures/b6_georel_unified/      # 300-DPI PNGs + vector SVG architecture diagram
+├── videos/
+│   ├── demo_abc_mainline.gif           # 39.6 s (149 frames) ABC mainline closed-loop rollout video
+│   └── demo_all.gif                    # 49 s frozen baseline-only archive video
+├── runs/                               # Traceable config.json, history.json, vocab.json for every run
+└── presentation/                       # Archived v2.0-attn-v2 presentation assets (pending ABC rebuild)
 ```
-
----
-
-## Reproducing the Attention v1 + v2 Suite
-
-All experiments use deterministic single-threaded CPU execution (`OMP_NUM_THREADS=1`, PyTorch `2.15.0+cpu`, MiniGrid `3.2.0`, Gymnasium `1.4.0`):
-
-```bash
-# 1. Generate frozen 5,000-episode expert dataset (leak-free seed split)
-OMP_NUM_THREADS=1 env_embodied/bin/python src/collect_expert.py
-
-# 2. Train & evaluate v1 Attention + FiLM+Attention ablations (24 runs)
-bash branches/b2_attn/run_train_all.sh
-OMP_NUM_THREADS=1 env_embodied/bin/python branches/b2_attn/eval_and_analyze.py
-
-# 3. Train & evaluate v2 Attention improvements + missing 20% low-data runs (39 runs)
-bash branches/b2_attn/run_train_v2_all.sh
-OMP_NUM_THREADS=1 env_embodied/bin/python branches/b2_attn/eval_v2_and_analyze.py
-
-# 4. Run hidden-layer feature-space SNR, selectivity & background drift probe
-OMP_NUM_THREADS=1 env_embodied/bin/python branches/b2_attn/probe_feature_mechanics.py
-
-# 5. Train & evaluate step-matched 10% / 50% Attention scaling curves (12 runs)
-bash branches/b2_attn/run_scaling_attn.sh
-```
-
----
-
-## Key Literature & Open-Source References
-
-- **Chevalier-Boisvert et al. (ICLR 2019)**, *BabyAI: First Steps Towards Grounded Language Learning With a Human In the Loop* (`mila-iqia/babyai`, arXiv:`1810.08272`).
-- **Perez et al. (AAAI 2018)**, *FiLM: Visual Reasoning with a General Conditioning Layer* (arXiv:`1709.07871`).
-- **Chaplot et al. (AAAI 2018)**, *Gated-Attention Architectures for Task-Oriented Language Grounding*.
-- **Xu et al. (ICML 2015)**, *Show, Attend and Tell* & **Wang et al. (CVPR 2017 Spotlight)**, *Residual Attention Network*.
-- **Mott et al. (NeurIPS 2019)**, *Towards Interpretable Reinforcement Learning Using Attention Augmented Agents*.
-- **Zambaldi et al. (ICLR 2019)**, *Deep Reinforcement Learning with Relational Inductive Biases* (*Relational Deep RL*).
-- **Liu et al. (NeurIPS 2018)**, *CoordConv*; **Lu et al. (NIPS 2016)**, *Co-Attention*; **Kim et al. (NeurIPS 2018)**, *Bilinear Attention Networks (BAN)*; **Woo et al. (ECCV 2018)**, *CBAM*.
-- **Hashemi Dijujin et al. (arXiv:`2501.15270`)**, *Inductive Biases for Zero-shot Systematic Generalization in Language-informed RL*.
-- Related MiniGrid/BabyAI open-source repos: `Farama-Foundation/Minigrid`, `caotians1/BabyAIPlusPlus`, `flowersteam/EAGER`, `flowersteam/Grounding_LLMs_with_online_RL`, `uoe-agents/feedback-dt`, `ShengranHu/thought-cloning`, `andreicnica/hrl_attention`, `Pascalson/KGRL`.

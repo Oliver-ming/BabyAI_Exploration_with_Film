@@ -1,36 +1,34 @@
-> **历史版本说明（zez-attention-method）**：下文保留旧实验/交付的记录。本分支唯一主比较为 BC30 vs ABC，当前范围与叙事见 `ATTENTION_STORY.md`。旧文中的主方法、全家族结果或合规结论不能直接用于本分支提交。
+# 提交清单核对（对照手册 §6 全部七大项 · ABC 注意力融合主线）
 
-# 提交清单核对（对照手册 §6 全部七大项）
-
-> 对照《AIAA4220 期末仿真项目手册》§6 提交清单逐项核对仓库交付物状态（以 **支线 2：FiLM 跨模态融合 `b2_film`** 为唯一主修改）。
-> 状态图例：✅ = 已在仓库就绪并核验通过；⚠️ = 模板/素材已备齐，提交前需成员填写个人信息或制作最终演示文稿。
+> 对照《AIAA4220 期末仿真项目手册》§6 提交清单逐项核对仓库交付物状态（当前 `main` 唯一主修改：**单帧 ABC 注意力融合 `branches/b6_georel_unified/`，`s3_map1h_relbias`**）。
+> 状态图例：✅ = 已在 `4090` 仓库就绪并核验通过；⚠️ = 待人工补齐或按 ABC 主线重建后再导出。
 
 ---
 
 ## 1. 手册 §6 提交物逐项核对表
 
-| # | 手册 §6 规定提交物 | 状态 | 仓库对应文件与核验说明 |
+| # | 手册 §6 规定提交物 | 状态 | 仓库对应文件与真实状态说明 |
 |---|---|---|---|
-| 1 | **PPTX 与 PDF 格式的汇报幻灯片** | ⚠️ 待录制/导出 | 核心图表（`reports/figures/`、`reports/figures/b2_film/`）、双基线与 B2 FiLM 定量表、失败与修复 GIF/案例已全部就绪；请按 `AIAA4220_Project3_Presentation_Template.pptx` 排版（15 分钟总时长，每位成员均须发言，展示含不确定性的 3-seed 结果） |
-| 2 | **DOCX 与 PDF 格式的书面报告** | ✅ / 同步产出 | 正式报告源码与导出文件位于 `reports/`（`FINAL_REPORT_EN.md` / `FINAL_REPORT_CN.md` 及对应 `AIAA4220_Project3_Report_{EN,CN}.{docx,pdf}`），严格遵守**正文 ≤ 6 页（含图表）+ Appendix A ≤ 1 页（团队贡献与 AI 披露）**限制 |
-| 3 | **代码仓库压缩包或可访问 URL** | ✅ | 完整仓库位于 `p3-babyai/`：冻结核心 `src/`、唯一主修改 `branches/b2_film/`、四条辅助/次指标支线 `branches/b{1,3,4,5}_*/` 及顶层一键脚本 `run_baseline.sh`、`run_film_main.sh` |
-| 4 | **锁定的环境规格与完整 README 命令** | ✅ | `requirements-lock.txt`（36 包精确锁定）、`pyproject.toml`、`docs/environment.md`（硬件/单线程配置/耗时/commit）与 `README.md`（含安装、基线、**B2 FiLM 主修改**、评估、作图完整命令） |
-| 5 | **原始结果文件（Raw result files）** | ✅ | 主修改 B2：`reports/b2_film_eval.json`、`reports/b2_film_s7n4.json`、`reports/b2_language_sensitivity.json`、`reports/b2_failure_compare.json`；基线：`reports/baseline_eval.json`、`reports/s7n4_transfer.json`、`reports/b3_per_episode_baseline.json`、`reports/failures/seed*.json`；次指标与辅助支线：`reports/b5_data_efficiency_eval.json`、`reports/b{1,3,4,5}_*.json` |
-| 6 | **处理后的汇总表、作图脚本与配置文件** | ✅ | 汇总表：`reports/b2_film_summary.md`、`reports/figures/summary_table.md`、`reports/data_efficiency.csv`、`reports/mission_breakdown.csv`、`reports/b{1,3,4,5}_*_summary.md`；作图脚本：`src/make_figures.py`、`branches/b2_film/make_figures.py`；配置文件：每个 `runs/*/config.json` |
-| 7 | **至少一段 30–60 秒演示视频** | ✅ | `videos/demo_all.gif`（197 帧 @ 4fps ≈ **49 秒**，涵盖成功绕障与典型失败模式，严格落在 30–60 秒区间） |
-| 8 | **团队贡献说明与生成式 AI 使用披露** | ✅ / ⚠️ | 生成式 AI 披露：`docs/AI_USAGE.md`（✅ 已完整备妥）；团队贡献表见下方模板及书面报告 Appendix A（⚠️ 提交前填入组员姓名/学号与具体分工） |
+| 1 | **PPTX 与 PDF 格式的汇报幻灯片** | ⚠️ 待按 ABC 主线重建 | 仓库内 `presentation/AIAA4220_Project3_Presentation.{pptx,pdf}` 及 `presentation/讲稿与QA准备.md` 属于已封存的 **`v2.0-attn-v2-archive`**（旧 `Spatial-SS / MH-Rel` 三定律叙事），**尚未切换至 ABC 主线**。重建时请严格遵循 `docs/ATTENTION_STORY.md` 的 9 页核心结构与 `reports/b6_georel_summary.md` 数值。*时长口径注意*：手册 §4 概览框提及 15 分钟，而手册 §1 表格与官方评分细则（Presentation Grading Rubric）明确规定为 **10 分钟 = 8 分钟陈述 + 2 分钟 Q&A**，请以 **8+2 分钟** 为准并确保每位成员均发言 |
+| 2 | **DOCX 与 PDF 格式的书面报告** | ⚠️ 待按 ABC 主线重建 | 本地未跟踪草稿 `reports/FINAL_REPORT_{EN,CN}.md` 与 `reports/AIAA4220_Project3_Report_{EN,CN}.{docx,pdf}`（由 `.gitignore` 排除出 Git）属于更早的 **FiLM 主线**版本，**尚未更新至 ABC 主线**。重建书面报告时请按 `docs/ATTENTION_STORY.md` 7 节映射与 `reports/b6_georel_summary.md` 重写，严守**正文 ≤ 6 页（含图表）+ Appendix A ≤ 1 页（团队贡献与 AI 披露）**限制 |
+| 3 | **代码仓库压缩包或可访问 URL** | ✅ | 完整仓库位于 `p3-babyai/`：冻结核心 `src/`、唯一主修改 `branches/b6_georel_unified/`、组件/替代对照与辅助支线 `branches/b{1,2_attn,2_film,3,4,5}_*/`，以及两个已封存历史主线分支/标签（`v1.0-film-archive` @ `30bcb35`、`v2.0-attn-v2-archive` @ `2e143d6`） |
+| 4 | **锁定的环境规格与完整 README 命令** | ✅ | `requirements-lock.txt`（36 包精确锁定）、`pyproject.toml`、`docs/environment.md`（双服务器 `4090` + 历史 `ai-precog-machine13` 溯源/耗时/commit）与 `README.md`（安装、数据生成、基线、**ABC 主修改 `run_attention_all.sh`**、汇总作图 `make_summary.py` 完整命令；注：旧 `run_film_main.sh` 保留为 FiLM 归档脚本） |
+| 5 | **原始结果文件（Raw result files）** | ✅ | 主线 ABC：`reports/b6_georel_results.json`、`reports/b6_georel_scaling.json`、`reports/b6_georel_extra_probes.json`、`reports/b6_georel_episodes.json`；基线与冻结对照：`reports/baseline_eval.json`、`reports/s7n4_transfer.json`、`reports/ablation_eval.json`、`reports/b2_attn_v2_*.json`、`reports/b2_film_*.json`、`reports/b5_data_eff_*.json`、`reports/failures/seed*.json` |
+| 6 | **处理后的汇总表、作图脚本与配置文件** | ✅ | 汇总表：`reports/b6_georel_summary.md`、`reports/figures/summary_table.md`、`reports/mission_breakdown.csv`；作图脚本：`branches/b6_georel_unified/make_summary.py`（确定性生成 `reports/figures/b6_georel_unified/` 下 4 组 300-DPI PNG + 矢量 SVG）、`src/make_figures.py`；配置与曲线：全部 24 组 `runs/b6_georel_*/{config,history,vocab}.json` 及历史 `runs/*/` |
+| 7 | **至少一段 30–60 秒演示视频** | ✅ | **`videos/demo_abc_mainline.gif`**（149 帧、**39.6 秒**，同屏展示 `BC30 / FiLM / AB / ABC` 在 `4502 / 4501 / 4516 / 4568` 的闭环对比，由 `branches/b6_georel_unified/render_demo_abc.py` 生成）；基线存档视频保留在 `videos/demo_all.gif`（49 秒） |
+| 8 | **团队贡献说明与生成式 AI 使用披露** | ✅ / ⚠️ | 生成式 AI 披露：`docs/AI_USAGE.md`（✅ 已同步至 ABC 主线并完整核验）；团队贡献表见下方 §3 模板（⚠️ 提交前填入组员真实姓名/学号与具体分工） |
 
 ---
 
-## 2. 书面报告与汇报幻灯片结构对齐（主修改：B2 FiLM 跨模态融合）
+## 2. 书面报告与汇报幻灯片结构对齐（主修改：单帧 ABC 注意力融合）
 
-与课程报告模板及手册 §4 / §5 顺序严格对齐：
+与课程报告模板（正文 ≤ 6 页）及 `docs/ATTENTION_STORY.md`（9 页核心 PPT，8 分钟陈述 + 2 分钟 Q&A）严格对齐：
 
-1. **任务与研究问题**：`BabyAI-GoToLocalS6N3-v0` 部分可观测语言导航模仿学习；提出**跨模态特征线性调制（FiLM）**改善视觉-语言属性绑定的可检验假设。
-2. **基线复现与双基线协议**：复现未修改 `BCNet`（原基线 `patience=5` 为 `0.747 ± 0.093`），诊断并剥离早停截断效应，建立严格按 `val_action_acc` 选模的 30-epoch 受控基线 **`BC30`（S6N3 `0.814 ± 0.045`，S7N4 `0.697 ± 0.056`）**。
-3. **唯一主修改（B2 FiLM）**：零额外专家样本下，单层线性恒等起步 `(1+Δγ)⊙h1+Δβ` 调制（`film_nwd` 225,183 参数；`film_only_wd` 221,087 参数）及等参数对照 `concat_wide`（224,683 参数）。
-4. **受控定量结果与次指标**：`film_nwd` S6N3 达 **`0.959 ± 0.006`（`+0.144`，3/3 正）**，S7N4 零样本迁移达 **`0.900 ± 0.021`（`+0.203`，3/3 正）**；数据效率次指标显示 **`film_step@20%`（900 ep）即达 `0.814`**（5× 样本压缩追平 100% `BC30`）。
-5. **机制探针、失败分解与逐例轨迹分析**：颜色敏感度从 `0.065` 升至 **`0.268`（4.1×）**，表征失败从 `38.3` 降至 **`6.3`（−83.5%）**；5 例基线语言接地失败 100% 修复，并诚实剖析 `seed 4568` 背后视野盲区振荡及 `FiLM + DAgger`（`0.970`）正交互补机制。
+1. **任务与工作假设**：`BabyAI-GoToLocalS6N3-v0` 部分可观测语言导航模仿学习；提出早期单帧空间-关系融合（`ABC`）改善未见 `S6N3` 闭环成功率的组织性工作假设（如实声明不虚构事先注册）。
+2. **基线复现与双基线协议**：复现冻结 `BCNet`（原 `patience=5` 为 `0.747 ± 0.093`）、展示 sanity checks（`always_forward = 0.060`、`uniform_random = 0.543`），披露关闭早停偏离以建立公平受控基线 **`BC30`（S6N3 `0.814 ± 0.045`，S7N4 `0.697 ± 0.056`，S8N6 `0.490 ± 0.019`）**。
+3. **唯一主修改（`ABC`）与消融分解**：明确 A（1-head 空间指针 `M`）、B（原始特征拼接 `[H; M] → Conv2`）、C（4-head `13×13` 2D 相对位置偏置自注意力 + 零初始化 `α_rel`），所有参数端到端训练；主比较 `BC30` vs `ABC`，支持对照 `AB (ABC − C)`、`A (Spatial-Softmax)`、`FiLM`。
+4. **受控定量结果与次指标（`4090` 规范数值）**：`ABC` S6N3 **`0.976 ± 0.004`**（配对 `+0.161 ± 0.044`, 3/3 正）、return `0.887`、成功中位步数 `3.0`、`val_acc 0.984`（最高）、S7N4 `0.943`（`+24.67 pp`）、S8N6 `0.813`（`+32.33 pp`）；完整 4 点步数对齐缩放（`10/20/50/100%`）显示 `ABC@10% = 0.812` 几近追平 `100% BC30`，`50% = 0.968` 超越 `100% FiLM`。
+5. **诚实权衡、失败归因与局限**：`AB` vs `ABC` 直接隔离 C —— A+B 贡献主体增益，C 降低启发式接地失败至 `1.667/300`（最低）但带来 OOD/低数据迁移代价（`4090` 上 `ABC − AB` 为 S6N3 `-0.33 pp`、S7N4 `-0.56 pp`、S8N6 `-4.00 pp`、50% S7N4 `-4.33 pp`）；结合 10 案例核验（含 `BC30 4568 = 1/3`、`ABC 4716 = 2/3`）与 39.6 s 视频总结部分可观测边界，不在 `n=3` 上宣称微小差值显著。
 
 ---
 
@@ -38,9 +36,9 @@
 
 | 成员姓名 / 学号 | 主要负责工作 | 可独立解释的完整模块 |
 |---|---|---|
-| （待填成员 1） | 环境锁定、基线复现与数据审计、双基线（`patience=5` vs `BC30`）协议核验 | 全项目实验协议、基线架构、评估指标与失败分类 |
-| （待填成员 2） | 主修改 B2（FiLM 跨模态融合）实现、参数匹配与正则消融、反事实语言探针与个案轨迹核验 | 全项目实验协议、`FiLMBCNet` 数学形式、机制探针与跨房间迁移 |
-| （待填成员 3） | 数据效率次指标（B5）与辅助对照支线（B1/B3/B4）整合、图表脚本、演示视频与报告撰写 | 全项目实验协议、样本效率曲线、正交消融结论与局限性分析 |
+| （待填成员 1） | 环境锁定、基线复现与数据审计、双基线（`patience=5` vs `BC30`）与辅助支线整合 | 全项目实验协议、基线架构、评估指标与失败分类 |
+| （待填成员 2） | 主修改 `ABC` 注意力融合架构设计（`georel_net.py`）、`AB/ABC` 消融分析与 `docs/ATTENTION_STORY.md` 严谨性规范 | 全项目实验协议、`ABC` 数学形式（1-head A + B + 4-head C）、`AB vs ABC` 权衡与诊断边界 |
+| （待填成员 3） | `4090` 24 组完整复现与 4 点数据效率实验、统一 5 模型探针/10 案例核验、300-DPI 图表与 39.6 s 对比视频 | 全项目实验协议、跨机复现核验、样本效率曲线与失败轨迹归因 |
 
 > 手册 §7 提示：每位团队成员均须理解并能回答关于**完整项目**（而非仅个人代码片段）的技术问题。
 
@@ -49,9 +47,15 @@
 ## 4. 提交前最终自检命令
 
 ```bash
-# 1. 核验全部冻结核心代码、专家数据、基线模型与历史评估 JSON 零改动
-git diff --stat -- src/ data/ runs/ videos/ reports/baseline_eval.json reports/b2_film_eval.json
+# 1. 核验冻结核心代码、专家数据、历史基线与阅读我.md 零改动
+git diff --stat -- src/ data/ runs/baseline_seed0 runs/baseline_seed1 runs/baseline_seed2 reports/baseline_eval.json
+git diff 2db3a85 -- 阅读我.md
 
-# 2. 秒级只读核验主修改 B2 FiLM 全部核心指标与双基线对比
-bash run_film_main.sh --eval-only
+# 2. 校验主线 JSON Schema 完整性并验证 make_summary.py 确定性零漂移运行
+OMP_NUM_THREADS=1 env_embodied/bin/python -c "import json, sys; sys.path.insert(0, 'branches/b6_georel_unified'); import study; study.validate_results(json.load(open('reports/b6_georel_results.json'))); print('VALIDATE_OK')"
+OMP_NUM_THREADS=1 env_embodied/bin/python branches/b6_georel_unified/make_summary.py
+git status -sb
+
+# 3. 确认未将禁止文件（FINAL_REPORT_* / Report_*.{docx,pdf} / *.pt / *.npz）纳入 Git 跟踪
+git ls-files | grep -E 'FINAL_REPORT|AIAA4220_Project3_Report|runs/.*\.(pt|npz)$' || echo "CLEAN_TRACKING"
 ```
