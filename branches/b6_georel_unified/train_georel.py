@@ -94,6 +94,14 @@ def main() -> None:
 
     if not 1 <= args.epochs <= 30:
         ap.error("--epochs must be between 1 and 30")
+    if not 0.0 < args.frac <= 1.0:
+        ap.error("--frac must be in (0, 1]")
+    if args.threads < 1:
+        ap.error("--threads must be >= 1")
+    if args.batch_size < 1:
+        ap.error("--batch-size must be >= 1")
+    if args.lr <= 0:
+        ap.error("--lr must be > 0")
     torch.set_num_threads(args.threads)
     ftag = frac_tag(args.frac)
     if not args.out:

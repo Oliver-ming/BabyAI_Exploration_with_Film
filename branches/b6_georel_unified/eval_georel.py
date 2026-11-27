@@ -342,9 +342,13 @@ def main() -> None:
                     envs.append(("S8N6", ENV_ID_S8, TEST_SEEDS_S7))
                 tasks += [(str(run), eid, seeds, f"{mode}|{variant}|{tag}") for tag, eid, seeds in envs]
     grouped = collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(list)))
+    episodes_dump = collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(dict)))
     with concurrent.futures.ProcessPoolExecutor(max_workers=args.workers, initializer=_worker_init) as pool:
         for row in pool.map(_eval_worker, tasks):
             mode, variant, env = row.pop("_key").split("|")
+            trajs = row.pop("_trajectories", None)
+            if trajs is not None:
+                episodes_dump[mode][variant][env][f"seed{row['train_seed']}"] = trajs
             grouped[mode][variant][env].append(row)
             print(f"[eval] {mode} {variant} {env} seed={row['train_seed']} success={row['closed_loop_success']:.4f}", flush=True)
     saved = {
@@ -387,16 +391,42 @@ def main() -> None:
             }
     import platform
     import hashlib
+    import subprocess
+    try:
+        _git_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, stderr=subprocess.DEVNULL, text=True).strip()
+    except Exception:
+        _git_sha = "unknown"
+    def _ckpt_meta(cfg_path: Path) -> dict:
+        c = json.loads(cfg_path.read_text(encoding="utf-8"))
+        sh = c.get("source_hashes", {})
+        sh_digest = hashlib.sha256(json.dumps(sh, sort_keys=True).encode()).hexdigest() if sh else None
+        return {
+            "run": str(cfg_path.parent.relative_to(ROOT)),
+            "git_commit": c.get("git_commit"),
+            "dataset_sha256": c.get("dataset_sha256"),
+            "source_hashes_sha256": sh_digest,
+            "runtime": c.get("runtime"),
+            "seed": c.get("seed"),
+            "frac": c.get("frac"),
+            "match_steps": c.get("match_steps"),
+            "n_params": c.get("arch", {}).get("n_params"),
+            "result": c.get("result"),
+        }
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    ep_out = args.out_dir / "b6_georel_episodes.json"
+    ep_out.write_text(json.dumps(episodes_dump, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
     saved["provenance"] = {
-        "kind": "fresh evaluation of retained AB/ABC checkpoints; frozen controls imported from saved source reports",
+        "kind": "fresh 4090 evaluation of AB/ABC checkpoints; frozen controls imported from saved source reports",
         "host": platform.node(), "python": platform.python_version(),
         "torch": torch.__version__, "gymnasium": gym.__version__, "minigrid": minigrid.__version__,
+        "git_commit": _git_sha,
         "evaluation_source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "elapsed_seconds": round(time.time()-start, 2),
-        "checkpoint_sources": {variant: [json.loads((ROOT / f"runs/b6_georel_{variant}_seed{seed}/config.json").read_text()) for seed in SEEDS] for variant in ALL_GEOREL_VARIANTS},
+        "episodes_file": "reports/b6_georel_episodes.json",
+        "checkpoint_sources": {variant: [_ckpt_meta(ROOT / f"runs/b6_georel_{variant}_seed{seed}/config.json") for seed in SEEDS] for variant in ALL_GEOREL_VARIANTS},
+        "checkpoint_sources_f020": {variant: [_ckpt_meta(ROOT / f"runs/b6_georel_{variant}_f020_seed{seed}/config.json") for seed in SEEDS] for variant in ALL_GEOREL_VARIANTS},
     }
     result = assemble_results(saved)
-    args.out_dir.mkdir(parents=True, exist_ok=True)
     out = args.out_dir / "b6_georel_results.json"
     out.write_text(json.dumps(result, indent=2, ensure_ascii=False)+"\n", encoding="utf-8")
     summary.render_summary(result, args.out_dir)

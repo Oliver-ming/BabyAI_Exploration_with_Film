@@ -1,7 +1,7 @@
 {
   "branch": "b6_georel_unified",
   "env_id": "BabyAI-GoToLocalS6N3-v0",
-  "git_commit": "unknown",
+  "git_commit": "2db3a8512fe5fb584348c44ae2dd9e3176df6bf9",
   "source_hashes": {
     "branches/_shared/branch_utils.py": "c6804dd0e10f5aabbfc351303fb4031f94cf52ddb5f9f15297b693129c0022da",
     "branches/_shared/check_label_conflicts.py": "c5dd3311a25a79883bc58f4e153c3212058947d0de3aed0863b8428445668eb1",
@@ -58,11 +58,11 @@
     "branches/b5_data_eff/make_summary.py": "ec3e8f3da0249c78ba560c0c3d9984a8dfd42d15cb0202cc3210e29b10f9b6ed",
     "branches/b5_data_eff/probe_data_eff_grounding.py": "a3f188cfa6f56ddeb70315fec909e672a6766cf49bf9d58aca2daa30d38add83",
     "branches/b5_data_eff/train_data_eff.py": "c0e5bed1390c88fca94ea68c1e3d5e61f50da4ddcc2fde1f3cb17502c9d4fb9c",
-    "branches/b6_georel_unified/eval_georel.py": "b79b3232564a4b62959fdb2f9c759d12f13a675d8881c8a6fad11474ec43d767",
-    "branches/b6_georel_unified/georel_net.py": "d27580fde4dbb7ae13585ca5117bfbabfe41fa9ab66632b9adf7d4a8b6cb10e8",
-    "branches/b6_georel_unified/make_summary.py": "c24b1127f68fdd89ed2174c0b0887eab9d5c0f139ccb00618c12bfd88e4e25ba",
+    "branches/b6_georel_unified/eval_georel.py": "ffdcb5ab21bd4747cc1811abb46dd22b1f23ca0528be100b3a94b49305569bf3",
+    "branches/b6_georel_unified/georel_net.py": "3a64da28a3239c0f3ccf1931b332474d83a3aaf18d5bd8439938cc375581ece0",
+    "branches/b6_georel_unified/make_summary.py": "77ba8a1a53ebf5fb3ae3662811d9c37acf9c558b1b3fbf919419e816d7b2cc18",
     "branches/b6_georel_unified/study.py": "61ab57a55aab7f5a2996d88bc06026adaddd723bebe6759342a95c7f4d4bd125",
-    "branches/b6_georel_unified/train_georel.py": "7fdf67363702d89c95a3306f60ac0f8872a0b01a24a25778d7b532df85d52683",
+    "branches/b6_georel_unified/train_georel.py": "e9d6d671839796cd8ced4def2202780be4271c9c21fdb1413b4fa1a57feddea6",
     "src/analyze_failures.py": "c75c57132024c5fce03e23b20e1d8ce5c95a9f18deeadf62dadf1ceb8e759663",
     "src/audit_data.py": "84cb3dd1f0d179de325944dadbc7824161e9bfd036866178e45203175307dc34",
     "src/check_env.py": "5f57817671c838284bcb5cb652a711a4d164960a661592cd7001c945d96b7165",
@@ -77,8 +77,8 @@
   },
   "dataset_sha256": "a57bdcd107d17e7028a319f9b15cb991de1b0c0cfe67010097ce126e411deb25",
   "runtime": {
-    "host": "ai-precog-machine13",
-    "python": "3.12.3",
+    "host": "hkust-ESC8000A-E11",
+    "python": "3.12.14",
     "torch": "2.15.0+cpu",
     "numpy": "2.5.4",
     "threads": 1
@@ -105,11 +105,11 @@
     "n_params": 230436
   },
   "result": {
-    "best_val_acc": 0.946855,
-    "best_epoch": 25,
-    "train_seconds": 161.36,
+    "best_val_acc": 0.946312,
+    "best_epoch": 15,
+    "train_seconds": 174.19,
     "best_scalars": {
-      "rel_scale": 0.18648
+      "rel_scale": 0.15284
     }
   }
 }
