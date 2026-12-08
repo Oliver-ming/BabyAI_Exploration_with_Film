@@ -19,11 +19,11 @@
 | A9 | **至少解释一例成功与一例失败** | ✅ | `docs/CASE_ANALYSIS.md` 完整核验全部 **10 个诊断案例**（含 `4501` 绕障、`4502/4516/4560/4565/4570/4582` 6 例语言接地/拥挤干扰案例、`4630/4716` 执行覆盖案例及 `4568` 背后盲区边界），并诚实剖析 `ABC` 自身在 `4568` (`0/3`) 与 `4716` (`2/3`, seed 2 `turn_oscillation`) 的失败以及 `BC30 4568 = 1/3` |
 | A10 | 逐 episode / 细粒度原始结果文件 | ✅ | `reports/b6_georel_results.json`（5 模型核心指标与逐 seed 明细）、`reports/b6_georel_episodes.json`（紧凑逐 episode 轨迹）、`reports/b6_georel_scaling.json`（4 点缩放逐 run）、`reports/b6_georel_extra_probes.json`（5 模型 Probe 1/2、10 案例逐 seed 轨迹、per-mission 分解、跨服务器核对）及冻结基线 `reports/baseline_eval.json`、`reports/failures/seed*.json` |
 | A11 | 汇总表 | ✅ | `reports/b6_georel_summary.md`（主线完整 5 模型汇总表，由 `make_summary.py` 从原始 JSON 确定性生成）、`reports/figures/summary_table.md`（基线汇总表） |
-| A12 | 作图脚本 | ✅ | 主线：`branches/b6_georel_unified/make_summary.py`（确定性产出 4 组 300-DPI 图表与矢量 SVG：`reports/figures/b6_georel_unified/b6_{attention_comparison,scaling_curves,learning_curves}.png` 与 `b6_abc_architecture.{svg,png}`）；基线：`src/make_figures.py` |
+| A12 | 作图脚本 | ✅ | 主线：`branches/b6_georel_unified/make_summary.py`（4 组 300-DPI 图表与矢量 SVG：`reports/figures/b6_georel_unified/`）、`scripts/make_report_figures.py`（5 组 300-DPI 书面报告插图：`reports/figures/final_report/fig{1..5}_*.png`）、`scripts/build_abc_report.py`（7 页英文 DOCX/PDF 书面报告构建）；基线：`src/make_figures.py` |
 | A13 | 30–60 秒演示视频 | ✅ | **`videos/demo_abc_mainline.gif`**（149 帧、**39.6 秒**，严格位于 30–60 秒区间，同屏对比 `BC30 / FiLM / AB / ABC` 在 `4502 / 4501 / 4516 / 4568` 上的未见闭环轨迹，标注真实 `[solved/3]` 含 `BC30 4568 = 1/3`）；原基线存档视频保留在 `videos/demo_all.gif`（49 秒） |
-| A14 | 简短 README（安装/基线/主修改/评估/作图命令） | ✅ | `README.md` 提供完整可复现命令：`src/gen_expert.py --seed-set all`、`bash run_baseline.sh`、`bash branches/b6_georel_unified/run_attention_all.sh`、`make_summary.py`、`render_demo_abc.py` |
-| A15 | 团队贡献说明 | ✅ | `docs/SUBMISSION.md` §3 与 PPT 首页/B10 均已填写成员署名与分工（Yuming Zhang、Enzheng Zhu、Fanxi Jin） |
-| A16 | 生成式 AI 使用披露 | ✅ | `docs/AI_USAGE.md`（按手册 §7 完整披露工具、涵盖 B1–B5 → FiLM → Attn v2 → ABC 主线演进、人工核验及已拦截/修正的 AI 错误） |
+| A14 | 简短 README（安装/基线/主修改/评估/作图命令） | ✅ | `README.md` 提供完整可复现命令：`src/gen_expert.py --seed-set all`、`bash run_baseline.sh`、`bash branches/b6_georel_unified/run_attention_all.sh`、`make_summary.py`、`render_demo_abc.py`、`scripts/make_report_figures.py`、`scripts/build_abc_report.py` |
+| A15 | 团队贡献说明 | ✅ | 书面报告 `Appendix A.1`（`reports/AIAA4220_Project3_Report_EN.{docx,pdf}` 第 7 页）、`docs/SUBMISSION.md` §3 及最终 18 页演示文稿（`presentation/AIAA4220_Project3_Presentation.{pptx,pdf}`）均已完整填写三名成员署名与分工（Yuming Zhang、Enzheng Zhu、Fanxi Jin） |
+| A16 | 生成式 AI 使用披露 | ✅ | 书面报告 `Appendix A.2`（`reports/AIAA4220_Project3_Report_EN.{docx,pdf}` 第 7 页）与 `docs/AI_USAGE.md`（按手册 §7 完整披露工具、涵盖 B1–B5 → FiLM → Attn v2 → ABC 主线演进、书面报告/PPT 构建、人工核验及已拦截/修正的 AI 错误） |
 
 ---
 
@@ -50,8 +50,8 @@
 | B17 | 次指标：留出验证集动作准确率 (`val_action_acc`) | ✅ | 原基线 `0.843 ± 0.033` → `BC30` `0.873 ± 0.013` → **`ABC` `0.984 ± 0.003`**（全 5 模型最高；`A 0.981`、`AB 0.979`、`FiLM 0.972`） |
 | B18 | **次指标：`BabyAI-GoToLocalS7N4-v0` 零样本迁移 Success** | ✅ | 原基线 `0.674 ± 0.082` → `BC30` `0.697 ± 0.056` → **`ABC` `0.943 ± 0.026`（`+24.67 pp`）**；支持对照：`AB` `0.949 ± 0.028`、`A` `0.964 ± 0.010`、`FiLM` `0.900 ± 0.021`（并附 `S8N6` 扩展迁移：`BC30 0.490 → ABC 0.813 / AB 0.853 / A 0.887 / FiLM 0.738`） |
 | B19 | **次指标：数据效率（10% / 20% / 50% / 100%）** | ✅ | 完整 5 模型步数对齐（16,534 转移/epoch，`reports/b6_georel_scaling.json` & `b6_scaling_curves.png`）：**S6N3** `BC30 0.722/0.742/0.751/0.814` · `FiLM 0.733/0.814/0.929/0.959` · `A 0.802/0.898/0.958/0.971` · `AB 0.802/0.883/0.970/0.979` · **`ABC 0.812/0.882/0.968/0.976`**（10% 数据即几乎追平 100% `BC30`，50% 即超 100% `FiLM`）；**S7N4** `BC30 0.564/0.627/0.634/0.697` · `FiLM 0.633/0.750/0.873/0.900` · `A 0.732/0.854/0.911/0.964` · `AB 0.740/0.853/0.934/0.949` · **`ABC 0.710/0.802/0.891/0.943`**（诚实呈现 C 的低数据 OOD 代价）。另保留非步数对齐基线 20/50/100%（`0.732/0.747/0.814`，`reports/b5_data_efficiency_eval.json`） |
-| B20 | 规定证据：3-seed 训练/验证损失与准确率曲线 | ✅ | 主线 5 模型完整 30 轮 3-seed 曲线：`reports/figures/b6_georel_unified/b6_learning_curves.png`（源数据 `runs/*/history.json`）；冻结基线曲线：`reports/figures/fig1_loss_curves.png` |
-| B21 | 规定证据：三 seed Success 对比与架构图 | ✅ | `reports/b6_georel_summary.md`、`reports/figures/b6_georel_unified/b6_attention_comparison.png` 及矢量架构图 `b6_abc_architecture.{svg,png}` |
+| B20 | 规定证据：3-seed 训练/验证损失与准确率曲线 | ✅ | 主线 5 模型完整 30 轮 3-seed 曲线：`reports/figures/b6_georel_unified/b6_learning_curves.png` 及书面报告精简曲线 `reports/figures/final_report/fig5_learning_curves.png`（源数据 `runs/*/history.json`）；冻结基线曲线：`reports/figures/fig1_loss_curves.png` |
+| B21 | 规定证据：三 seed Success 对比与架构图 | ✅ | `reports/b6_georel_summary.md`、`reports/figures/b6_georel_unified/b6_attention_comparison.png`、矢量架构图 `b6_abc_architecture.{svg,png}` 及书面报告 5 组 300-DPI 成品图 `reports/figures/final_report/fig{1..5}_*.png` |
 | B22 | 规定证据：按 mission 类型分解 | ✅ | 5 模型合并 900 局分解表见 `reports/b6_georel_summary.md` §4 与 `reports/b6_georel_extra_probes.json#/per_mission_breakdown_all5`（按冠词 `a/the`、6 种颜色、3 种物体汇总并标注 `n_train < 20` 低覆盖任务）；原基线逐任务热图见 `reports/mission_breakdown.{csv,md}` |
 | B23 | 规定证据：**至少三个语言接地失败案例** | ✅ | `docs/CASE_ANALYSIS.md` 与 `reports/b6_georel_summary.md` §3 给出 **6 个语言接地/拥挤干扰案例（`4502, 4516, 4560, 4565, 4570, 4582`）+ 4 个绕障/覆盖/盲区案例（`4501, 4568, 4630, 4716`）** 的全 5 模型实测对照与逐步动作归因 |
 
