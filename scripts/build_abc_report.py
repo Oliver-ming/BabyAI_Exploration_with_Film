@@ -70,9 +70,9 @@ TEXT_WIDTH = 8.5 - MARGIN_LEFT - MARGIN_RIGHT  # 7.38 in
 FIG_WIDTHS = {
     "fig5_learning_curves.png": 5.80,
     "fig1_architecture.png": 5.90,
-    "fig2_main_and_scaling.png": 6.40,
-    "fig3_probes_and_failures.png": 6.30,
-    "fig4_diagnostic_cases.png": 5.65,
+    "fig2_main_and_scaling.png": 5.80,
+    "fig3_probes_and_failures.png": 6.00,
+    "fig4_diagnostic_cases.png": 5.55,
 }
 
 # Explicit column width ratios for each markdown table (matched by header signature)
@@ -141,10 +141,17 @@ def verify_canonical_jsons(md_text: str) -> None:
     ab_words = len(ab_match.group(1).strip().split())
     _check(150 <= ab_words <= 200, f"Abstract word count {ab_words} outside [150, 200]")
 
-    # Citation completeness & sequential first-appearance check
+    # Citation completeness, single-paper-per-entry, & sequential first-appearance check
     body_part, refs_part = md_text.split("## References", 1)
     refs_only = refs_part.split("## Appendix A", 1)[0]
-    ref_nums = [int(n) for n in re.findall(r"^\[(\d+)\]\s+", refs_only, re.M)]
+    ref_lines = [ln.strip() for ln in refs_only.splitlines() if re.match(r"^\[\d+\]\s+", ln.strip())]
+    ref_nums = [int(re.match(r"^\[(\d+)\]\s+", ln).group(1)) for ln in ref_lines]
+    _check(
+        ref_nums == list(range(1, len(ref_nums) + 1)) and len(ref_nums) == 15,
+        f"Reference numbering must be contiguous [1..15], got {ref_nums}",
+    )
+    for ln in ref_lines:
+        _check("; " not in ln and ln.count('"') == 2, f"Merged or malformed reference line: {ln}")
     cited_seq: list[int] = []
     for grp in re.findall(r"(?<= )\[(\d+(?:,\s+\d+)*)\]", body_part):
         for n in grp.split(","):
@@ -152,6 +159,10 @@ def verify_canonical_jsons(md_text: str) -> None:
             if val not in cited_seq:
                 cited_seq.append(val)
     _check(cited_seq == ref_nums, f"Citations {cited_seq} != ordered refs {ref_nums}")
+    _check(
+        not re.search(r"(?<= )\[\d+[–-]\d+\]", body_part),
+        "Range-style citation [a-b] found; use explicit comma-separated [a, b]",
+    )
 
     print(f"[verify] Canonical 4090 JSON & citation guard PASS (ABC={abc_s6:.2f}%, BC30={bc_s6:.2f}%, Abstract={ab_words}w, Refs={ref_nums})")
 
@@ -360,7 +371,7 @@ def add_formatted_runs(
 # ------------------------------------------------------------------------------
 # 4. Document Builder
 # ------------------------------------------------------------------------------
-def build_docx(md_text: str, body_pt: float = 9.8, line_spacing: float = 1.04) -> docx.Document:
+def build_docx(md_text: str, body_pt: float = 9.8, line_spacing: float = 1.03) -> docx.Document:
     doc = docx.Document()
 
     # Configure page setup (US Letter)
@@ -728,10 +739,10 @@ def build_docx(md_text: str, body_pt: float = 9.8, line_spacing: float = 1.04) -
             p = doc.add_paragraph()
             p.alignment = WD_ALIGN_PARAGRAPH.LEFT
             p.paragraph_format.space_before = Pt(0)
-            p.paragraph_format.space_after = Pt(1.8)
-            p.paragraph_format.line_spacing = 1.03
-            p.paragraph_format.left_indent = Inches(0.24)
-            p.paragraph_format.first_line_indent = Inches(-0.24)
+            p.paragraph_format.space_after = Pt(1.3)
+            p.paragraph_format.line_spacing = 1.02
+            p.paragraph_format.left_indent = Inches(0.26)
+            p.paragraph_format.first_line_indent = Inches(-0.26)
             add_formatted_runs(p, s, 8.2, RGB_INK, code_as_mono=False)
             i += 1
             continue
@@ -795,7 +806,7 @@ def build_docx(md_text: str, body_pt: float = 9.8, line_spacing: float = 1.04) -
         p = doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.LEFT if in_appendix else WD_ALIGN_PARAGRAPH.JUSTIFY
         p.paragraph_format.space_before = Pt(0)
-        p.paragraph_format.space_after = Pt(2.6 if not in_appendix else 3.0)
+        p.paragraph_format.space_after = Pt(2.3 if not in_appendix else 3.0)
         p.paragraph_format.line_spacing = 1.06 if in_appendix else line_spacing
         pt_sz = 9.0 if in_appendix else body_pt
         add_formatted_runs(p, s, pt_sz, RGB_SLATE if (in_appendix and s.startswith("*") and s.endswith("*")) else RGB_INK)
@@ -833,7 +844,7 @@ def get_pdf_pages(pdf_path: Path) -> int:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build AIAA 4220 Project 3 ABC Written Report (DOCX + PDF)")
     parser.add_argument("--body-pt", type=float, default=9.8, help="Body text font size in pt (default: 9.8)")
-    parser.add_argument("--line-spacing", type=float, default=1.04, help="Body paragraph line spacing (default: 1.04)")
+    parser.add_argument("--line-spacing", type=float, default=1.03, help="Body paragraph line spacing (default: 1.03)")
     parser.add_argument("--no-pdf", action="store_true", help="Skip LibreOffice PDF export")
     args = parser.parse_args()
 
